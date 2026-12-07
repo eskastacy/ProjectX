@@ -205,14 +205,30 @@ if ($script:InstalledMode) {
 if ($NoLaunch) {
     Write-Step "Siap. Python: $python"
     Write-Step "Aplikasi: $script"
+    $global:LASTEXITCODE = 0
+    # Saat dijalankan lewat `irm ... | iex`, `exit` akan menutup jendela
+    # PowerShell pengguna. Untuk mode file, exit tetap dipakai agar kode
+    # keluar proses benar.
+    if (-not $PSCommandPath) {
+        return
+    }
     exit 0
 }
 
 Write-Step "Menjalankan ProjectX..."
+$lokasiAwal = Get-Location
 Set-Location -LiteralPath $appDir
-& $python $script
-$code = $LASTEXITCODE
+try {
+    & $python $script
+    $code = $LASTEXITCODE
+} finally {
+    Set-Location -LiteralPath $lokasiAwal
+}
 if ($code -ne 0) {
     Write-Notice "ProjectX berhenti dengan kode $code."
+}
+$global:LASTEXITCODE = $code
+if (-not $PSCommandPath) {
+    return
 }
 exit $code
