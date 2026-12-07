@@ -1,0 +1,9 @@
+# ProjectX tidak membutuhkan paket Python eksternal.
+# Semua modul berasal dari standard library Python 3.10+.
+#
+# Kebutuhan sistem:
+# - Windows 10/11 64-bit
+# - Python 3.10+ 64-bit
+# - PowerShell 5.1 atau PowerShell 7
+# - Administrator (UAC)
+# - winget/App Installer untuk bagian INSTAL APLIKASI (opsional)
