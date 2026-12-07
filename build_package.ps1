@@ -63,7 +63,9 @@ $base64 = [Convert]::ToBase64String([IO.File]::ReadAllBytes($output))
 $combinedSource = $installerSource.Replace($marker, "`$EmbeddedZipBase64 = '$base64'")
 
 $combinedPath = Join-Path $OutputDir 'ProjectX-Setup.ps1'
-[IO.File]::WriteAllText($combinedPath, $combinedSource, (New-Object System.Text.UTF8Encoding($true)))
+# Tanpa BOM: `irm ... | iex` di PowerShell 5.1 membaca respons sebagai Latin-1.
+# BOM UTF-8 akan berubah menjadi karakter sampah sebelum [CmdletBinding()].
+[IO.File]::WriteAllText($combinedPath, $combinedSource, (New-Object System.Text.UTF8Encoding($false)))
 $combined = Get-Item -LiteralPath $combinedPath
 $combinedHash = (Get-FileHash -LiteralPath $combinedPath -Algorithm SHA256).Hash.ToLowerInvariant()
 $combinedKb = [math]::Round($combined.Length / 1KB, 1)
