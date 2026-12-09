@@ -51,7 +51,63 @@ from projectx.system import (
 )
 
 
+def check_catalog(verbose: bool = False) -> int:
+    """Validasi katalog tanpa menu interaktif atau hak Administrator."""
+    catalog = build_catalog()
+    print(f"{config.APP_NAME} {config.APP_VERSION} - pemeriksaan katalog")
+    print(f"Folder katalog: {config.CATALOG_DIR}")
+    total = 0
+    kinds: dict[str, int] = {}
+    risks = 0
+    seen: dict[str, str] = {}
+    duplicates: list[str] = []
+    empty_desc = 0
+    for section in catalog.sections:
+        enabled = [action for action in section.actions if action.enabled]
+        print(f"  {section.title:28} {len(enabled):>4} item  ({section.subtitle})")
+        total += len(enabled)
+        for action in section.actions:
+            kinds[action.kind] = kinds.get(action.kind, 0) + 1
+            if action.risk == "high":
+                risks += 1
+            if not action.description.strip():
+                empty_desc += 1
+            if action.key in seen:
+                duplicates.append(action.key)
+            else:
+                seen[action.key] = action.label
+            if verbose:
+                print(f"    [{action.kind:12}] {action.key:48} {action.label}")
+    print(f"  {'TOTAL':28} {total:>4} item")
+    print("  Jenis aksi:", ", ".join(f"{key}={value}" for key, value in sorted(kinds.items())))
+    print(f"  Risiko tinggi: {risks}; deskripsi kosong: {empty_desc}")
+    if duplicates:
+        print("  KUNCI GANDA:", ", ".join(duplicates))
+    if catalog.warnings:
+        print("  Peringatan katalog:")
+        for warning in catalog.warnings:
+            print("   - " + warning)
+    license_path = config.CATALOG_DIR / "LICENSE-winutil.txt"
+    license_ok = license_path.is_file()
+    print(f"  Notice lisensi katalog: {'ada' if license_ok else 'TIDAK ADA'}")
+    return 0 if not duplicates and not empty_desc and license_ok else 1
+
+
+def _parse_flags() -> tuple[bool, bool]:
+    args = {item.lower() for item in sys.argv[1:]}
+    if "--help" in args or "-h" in args:
+        print("Penggunaan: python projectx.py [--check] [--list]")
+        print("  --check  periksa katalog tanpa membuka menu")
+        print("  --list   tampilkan seluruh item katalog saat --check")
+        raise SystemExit(0)
+    return "--check" in args, "--list" in args
+
+
 def main() -> int:
+    check, verbose = _parse_flags()
+    if check:
+        return check_catalog(verbose)
+
     if not enable_terminal():
         print("Terminal ini tidak mendukung mode ANSI/VT yang dibutuhkan ProjectX.")
         print("Gunakan Windows Terminal atau PowerShell 7 di Windows 10/11.")
@@ -103,7 +159,7 @@ def main() -> int:
 
     ram_selected = any(action.kind == "ram_selector" for action in selected)
     ram_actions = ui.choose_ram(catalog) if ram_selected else []
-    plan = expand_plan(selected, ram_actions)
+    plan = expand_plan(selected, ram_actions, catalog)
     if not plan:
         clear_screen()
         print("  Tidak ada aksi yang bisa dijalankan. Pilihan RAM dibatalkan.")

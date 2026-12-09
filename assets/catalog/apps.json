@@ -1,0 +1,1917 @@
+{
+  "license": "MIT (winutil)",
+  "items": [
+    {
+      "id": "1password",
+      "winget": "AgileBits.1Password",
+      "name": "AgileBits.1Password",
+      "category": "Utilities",
+      "description": "",
+      "link": "https://1password.com/"
+    },
+    {
+      "id": "7zip",
+      "winget": "7zip.7zip",
+      "name": "7zip.7zip",
+      "category": "Utilities",
+      "description": "",
+      "link": "https://www.7-zip.org/"
+    },
+    {
+      "id": "abdownloadmanager",
+      "winget": "amir1376.ABDownloadManager",
+      "name": "amir1376.ABDownloadManager",
+      "category": "Utilities",
+      "description": "",
+      "link": "https://abdownloadmanager.com/"
+    },
+    {
+      "id": "adobe",
+      "winget": "Adobe.Acrobat.Reader.64-bit",
+      "name": "Adobe.Acrobat.Reader.64-bit",
+      "category": "Document",
+      "description": "",
+      "link": "https://www.adobe.com/acrobat/pdf-reader.html"
+    },
+    {
+      "id": "advancedip",
+      "winget": "Famatech.AdvancedIPScanner",
+      "name": "Famatech.AdvancedIPScanner",
+      "category": "Pro Tools",
+      "description": "",
+      "link": "https://www.advanced-ip-scanner.com/"
+    },
+    {
+      "id": "aimp",
+      "winget": "AIMP.AIMP",
+      "name": "AIMP.AIMP",
+      "category": "Multimedia Tools",
+      "description": "",
+      "link": "https://www.aimp.ru/"
+    },
+    {
+      "id": "angryipscanner",
+      "winget": "angryziber.AngryIPScanner",
+      "name": "angryziber.AngryIPScanner",
+      "category": "Pro Tools",
+      "description": "",
+      "link": "https://angryip.org/"
+    },
+    {
+      "id": "anydesk",
+      "winget": "AnyDesk.AnyDesk",
+      "name": "AnyDesk.AnyDesk",
+      "category": "Utilities",
+      "description": "",
+      "link": "https://anydesk.com/"
+    },
+    {
+      "id": "audacity",
+      "winget": "Audacity.Audacity",
+      "name": "Audacity.Audacity",
+      "category": "Multimedia Tools",
+      "description": "",
+      "link": "https://www.audacityteam.org/"
+    },
+    {
+      "id": "autoruns",
+      "winget": "Microsoft.Sysinternals.Autoruns",
+      "name": "Microsoft.Sysinternals.Autoruns",
+      "category": "Microsoft Tools",
+      "description": "",
+      "link": "https://learn.microsoft.com/en-us/sysinternals/downloads/autoruns"
+    },
+    {
+      "id": "rdcman",
+      "winget": "Microsoft.Sysinternals.RDCMan",
+      "name": "Microsoft.Sysinternals.RDCMan",
+      "category": "Microsoft Tools",
+      "description": "",
+      "link": "https://learn.microsoft.com/en-us/sysinternals/downloads/rdcman"
+    },
+    {
+      "id": "autohotkey",
+      "winget": "AutoHotkey.AutoHotkey",
+      "name": "AutoHotkey.AutoHotkey",
+      "category": "Utilities",
+      "description": "",
+      "link": "https://www.autohotkey.com/"
+    },
+    {
+      "id": "battlenet",
+      "winget": "Blizzard.BattleNet",
+      "name": "Blizzard.BattleNet",
+      "category": "Games",
+      "description": "",
+      "link": "https://battle.net"
+    },
+    {
+      "id": "bitwarden",
+      "winget": "Bitwarden.Bitwarden",
+      "name": "Bitwarden.Bitwarden",
+      "category": "Utilities",
+      "description": "",
+      "link": "https://bitwarden.com/"
+    },
+    {
+      "id": "blender",
+      "winget": "BlenderFoundation.Blender",
+      "name": "BlenderFoundation.Blender",
+      "category": "Multimedia Tools",
+      "description": "",
+      "link": "https://www.blender.org/"
+    },
+    {
+      "id": "brave",
+      "winget": "Brave.Brave",
+      "name": "Brave.Brave",
+      "category": "Browsers",
+      "description": "",
+      "link": "https://www.brave.com"
+    },
+    {
+      "id": "bruno",
+      "winget": "Bruno.Bruno",
+      "name": "Bruno.Bruno",
+      "category": "Development",
+      "description": "",
+      "link": "https://www.usebruno.com/"
+    },
+    {
+      "id": "bulkcrapuninstaller",
+      "winget": "Klocman.BulkCrapUninstaller",
+      "name": "Klocman.BulkCrapUninstaller",
+      "category": "Utilities",
+      "description": "",
+      "link": "https://www.bcuninstaller.com/"
+    },
+    {
+      "id": "blurautoclicker",
+      "winget": "Blur009.BlurAutoClicker",
+      "name": "Blur009.BlurAutoClicker",
+      "category": "Utilities",
+      "description": "",
+      "link": "https://blur009.vercel.app/projects/blur-autoclicker/"
+    },
+    {
+      "id": "calibre",
+      "winget": "calibre.calibre",
+      "name": "calibre.calibre",
+      "category": "Multimedia Tools",
+      "description": "",
+      "link": "https://calibre-ebook.com/"
+    },
+    {
+      "id": "cemu",
+      "winget": "Cemu.Cemu",
+      "name": "Cemu.Cemu",
+      "category": "Games",
+      "description": "",
+      "link": "https://cemu.info/"
+    },
+    {
+      "id": "chatgpt",
+      "winget": "msstore:9NT1R1C2HH7J",
+      "name": "msstore:9NT1R1C2HH7J",
+      "category": "Development",
+      "description": "",
+      "link": "https://openai.com/chatgpt/download/"
+    },
+    {
+      "id": "chatterino",
+      "winget": "ChatterinoTeam.Chatterino",
+      "name": "ChatterinoTeam.Chatterino",
+      "category": "Communications",
+      "description": "",
+      "link": "https://www.chatterino.com/"
+    },
+    {
+      "id": "chrome",
+      "winget": "Google.Chrome",
+      "name": "Google.Chrome",
+      "category": "Browsers",
+      "description": "",
+      "link": "https://www.google.com/chrome/"
+    },
+    {
+      "id": "chromium",
+      "winget": "Hibbiki.Chromium",
+      "name": "Hibbiki.Chromium",
+      "category": "Browsers",
+      "description": "",
+      "link": "https://www.chromium.org/"
+    },
+    {
+      "id": "cinebenchr23",
+      "winget": "Maxon.CinebenchR23",
+      "name": "Maxon.CinebenchR23",
+      "category": "Pro Tools",
+      "description": "",
+      "link": "https://www.maxon.net/en/cinebench"
+    },
+    {
+      "id": "claude",
+      "winget": "Anthropic.Claude",
+      "name": "Anthropic.Claude",
+      "category": "Development",
+      "description": "",
+      "link": "https://claude.ai/download"
+    },
+    {
+      "id": "claude-code",
+      "winget": "Anthropic.ClaudeCode",
+      "name": "Anthropic.ClaudeCode",
+      "category": "Development",
+      "description": "",
+      "link": "https://code.claude.com/"
+    },
+    {
+      "id": "cmake",
+      "winget": "Kitware.CMake",
+      "name": "Kitware.CMake",
+      "category": "Development",
+      "description": "",
+      "link": "https://cmake.org/"
+    },
+    {
+      "id": "codex",
+      "winget": "OpenAI.Codex",
+      "name": "OpenAI.Codex",
+      "category": "Development",
+      "description": "",
+      "link": "https://developers.openai.com/codex/cli"
+    },
+    {
+      "id": "cpuz",
+      "winget": "CPUID.CPU-Z",
+      "name": "CPUID.CPU-Z",
+      "category": "Pro Tools",
+      "description": "",
+      "link": "https://www.cpuid.com/softwares/cpu-z.html"
+    },
+    {
+      "id": "crystaldiskinfo",
+      "winget": "CrystalDewWorld.CrystalDiskInfo",
+      "name": "CrystalDewWorld.CrystalDiskInfo",
+      "category": "Utilities",
+      "description": "",
+      "link": "https://crystalmark.info/en/software/crystaldiskinfo/"
+    },
+    {
+      "id": "crystaldiskmark",
+      "winget": "CrystalDewWorld.CrystalDiskMark",
+      "name": "CrystalDewWorld.CrystalDiskMark",
+      "category": "Utilities",
+      "description": "",
+      "link": "https://crystalmark.info/en/software/crystaldiskmark/"
+    },
+    {
+      "id": "cursor",
+      "winget": "Anysphere.Cursor",
+      "name": "Anysphere.Cursor",
+      "category": "Development",
+      "description": "",
+      "link": "https://cursor.com/"
+    },
+    {
+      "id": "ddu",
+      "winget": "Wagnardsoft.DisplayDriverUninstaller",
+      "name": "Wagnardsoft.DisplayDriverUninstaller",
+      "category": "Pro Tools",
+      "description": "",
+      "link": "https://www.wagnardsoft.com/display-driver-uninstaller-DDU-"
+    },
+    {
+      "id": "discord",
+      "winget": "Discord.Discord",
+      "name": "Discord.Discord",
+      "category": "Communications",
+      "description": "",
+      "link": "https://discord.com/"
+    },
+    {
+      "id": "dismtools",
+      "winget": "CodingWondersSoftware.DISMTools.Stable",
+      "name": "CodingWondersSoftware.DISMTools.Stable",
+      "category": "Microsoft Tools",
+      "description": "",
+      "link": "https://github.com/CodingWonders/DISMTools"
+    },
+    {
+      "id": "ntlite",
+      "winget": "Nlitesoft.NTLite",
+      "name": "Nlitesoft.NTLite",
+      "category": "Microsoft Tools",
+      "description": "",
+      "link": "https://ntlite.com"
+    },
+    {
+      "id": "dorion",
+      "winget": "SpikeHD.Dorion",
+      "name": "SpikeHD.Dorion",
+      "category": "Communications",
+      "description": "",
+      "link": "https://spikehd.dev/projects/dorion/"
+    },
+    {
+      "id": "dockerdesktop",
+      "winget": "Docker.DockerDesktop",
+      "name": "Docker.DockerDesktop",
+      "category": "Development",
+      "description": "",
+      "link": "https://www.docker.com/products/docker-desktop/"
+    },
+    {
+      "id": "dotnet6",
+      "winget": "Microsoft.DotNet.DesktopRuntime.6",
+      "name": "Microsoft.DotNet.DesktopRuntime.6",
+      "category": "Microsoft Tools",
+      "description": "",
+      "link": "https://dotnet.microsoft.com/download/dotnet/6.0"
+    },
+    {
+      "id": "dotnet8",
+      "winget": "Microsoft.DotNet.DesktopRuntime.8",
+      "name": "Microsoft.DotNet.DesktopRuntime.8",
+      "category": "Microsoft Tools",
+      "description": "",
+      "link": "https://dotnet.microsoft.com/download/dotnet/8.0"
+    },
+    {
+      "id": "dotnet9",
+      "winget": "Microsoft.DotNet.DesktopRuntime.9",
+      "name": "Microsoft.DotNet.DesktopRuntime.9",
+      "category": "Microsoft Tools",
+      "description": "",
+      "link": "https://dotnet.microsoft.com/download/dotnet/9.0"
+    },
+    {
+      "id": "dotnet10",
+      "winget": "Microsoft.DotNet.DesktopRuntime.10",
+      "name": "Microsoft.DotNet.DesktopRuntime.10",
+      "category": "Microsoft Tools",
+      "description": "",
+      "link": "https://dotnet.microsoft.com/download/dotnet/10.0"
+    },
+    {
+      "id": "dropbox",
+      "winget": "Dropbox.Dropbox",
+      "name": "Dropbox.Dropbox",
+      "category": "Utilities",
+      "description": "",
+      "link": "https://www.dropbox.com/desktop"
+    },
+    {
+      "id": "eaapp",
+      "winget": "ElectronicArts.EADesktop",
+      "name": "ElectronicArts.EADesktop",
+      "category": "Games",
+      "description": "",
+      "link": "https://www.ea.com/ea-app"
+    },
+    {
+      "id": "eartrumpet",
+      "winget": "File-New-Project.EarTrumpet",
+      "name": "File-New-Project.EarTrumpet",
+      "category": "Multimedia Tools",
+      "description": "",
+      "link": "https://eartrumpet.app/"
+    },
+    {
+      "id": "edge",
+      "winget": "Microsoft.Edge",
+      "name": "Microsoft.Edge",
+      "category": "Browsers",
+      "description": "",
+      "link": "https://www.microsoft.com/edge"
+    },
+    {
+      "id": "es-de",
+      "winget": "ES-DE.EmulationStation-DE",
+      "name": "ES-DE.EmulationStation-DE",
+      "category": "Games",
+      "description": "",
+      "link": "https://es-de.org/"
+    },
+    {
+      "id": "enteauth",
+      "winget": "ente-io.auth-desktop",
+      "name": "ente-io.auth-desktop",
+      "category": "Utilities",
+      "description": "",
+      "link": "https://ente.io/auth/"
+    },
+    {
+      "id": "epicgames",
+      "winget": "EpicGames.EpicGamesLauncher",
+      "name": "EpicGames.EpicGamesLauncher",
+      "category": "Games",
+      "description": "",
+      "link": "https://www.epicgames.com/store/en-US/"
+    },
+    {
+      "id": "files",
+      "winget": "FilesCommunity.Files",
+      "name": "FilesCommunity.Files",
+      "category": "Utilities",
+      "description": "",
+      "link": "https://files.community"
+    },
+    {
+      "id": "fileconverter",
+      "winget": "AdrienAllard.FileConverter",
+      "name": "AdrienAllard.FileConverter",
+      "category": "Multimedia Tools",
+      "description": "",
+      "link": "https://file-converter.io/"
+    },
+    {
+      "id": "firefox",
+      "winget": "Mozilla.Firefox",
+      "name": "Mozilla.Firefox",
+      "category": "Browsers",
+      "description": "",
+      "link": "https://www.mozilla.org/en-US/firefox/new/"
+    },
+    {
+      "id": "firefoxesr",
+      "winget": "Mozilla.Firefox.ESR",
+      "name": "Mozilla.Firefox.ESR",
+      "category": "Browsers",
+      "description": "",
+      "link": "https://www.mozilla.org/en-US/firefox/enterprise/"
+    },
+    {
+      "id": "floorp",
+      "winget": "Ablaze.Floorp",
+      "name": "Ablaze.Floorp",
+      "category": "Browsers",
+      "description": "",
+      "link": "https://floorp.app/"
+    },
+    {
+      "id": "flux",
+      "winget": "flux.flux",
+      "name": "flux.flux",
+      "category": "Utilities",
+      "description": "",
+      "link": "https://justgetflux.com/"
+    },
+    {
+      "id": "foobar",
+      "winget": "PeterPawlowski.foobar2000",
+      "name": "PeterPawlowski.foobar2000",
+      "category": "Multimedia Tools",
+      "description": "",
+      "link": "https://www.foobar2000.org/"
+    },
+    {
+      "id": "fnm",
+      "winget": "Schniz.fnm",
+      "name": "Schniz.fnm",
+      "category": "Development",
+      "description": "",
+      "link": "https://github.com/Schniz/fnm"
+    },
+    {
+      "id": "foxpdfreader",
+      "winget": "Foxit.FoxitReader",
+      "name": "Foxit.FoxitReader",
+      "category": "Document",
+      "description": "",
+      "link": "https://www.foxit.com/pdf-reader/"
+    },
+    {
+      "id": "geforcenow",
+      "winget": "Nvidia.GeForceNow",
+      "name": "Nvidia.GeForceNow",
+      "category": "Games",
+      "description": "",
+      "link": "https://www.nvidia.com/en-us/geforce-now/"
+    },
+    {
+      "id": "gimp",
+      "winget": "GIMP.GIMP.3",
+      "name": "GIMP.GIMP.3",
+      "category": "Multimedia Tools",
+      "description": "",
+      "link": "https://www.gimp.org/"
+    },
+    {
+      "id": "git",
+      "winget": "Git.Git",
+      "name": "Git.Git",
+      "category": "Development",
+      "description": "",
+      "link": "https://git-scm.com/"
+    },
+    {
+      "id": "gitextensions",
+      "winget": "GitExtensionsTeam.GitExtensions",
+      "name": "GitExtensionsTeam.GitExtensions",
+      "category": "Development",
+      "description": "",
+      "link": "https://gitextensions.github.io/"
+    },
+    {
+      "id": "githubcli",
+      "winget": "GitHub.cli",
+      "name": "GitHub.cli",
+      "category": "Development",
+      "description": "",
+      "link": "https://cli.github.com/"
+    },
+    {
+      "id": "githubdesktop",
+      "winget": "GitHub.GitHubDesktop",
+      "name": "GitHub.GitHubDesktop",
+      "category": "Development",
+      "description": "",
+      "link": "https://desktop.github.com/"
+    },
+    {
+      "id": "gog",
+      "winget": "GOG.Galaxy",
+      "name": "GOG.Galaxy",
+      "category": "Games",
+      "description": "",
+      "link": "https://www.gog.com/galaxy"
+    },
+    {
+      "id": "golang",
+      "winget": "GoLang.Go",
+      "name": "GoLang.Go",
+      "category": "Development",
+      "description": "",
+      "link": "https://go.dev/"
+    },
+    {
+      "id": "googledrive",
+      "winget": "Google.GoogleDrive",
+      "name": "Google.GoogleDrive",
+      "category": "Utilities",
+      "description": "",
+      "link": "https://www.google.com/drive/"
+    },
+    {
+      "id": "gpuz",
+      "winget": "TechPowerUp.GPU-Z",
+      "name": "TechPowerUp.GPU-Z",
+      "category": "Pro Tools",
+      "description": "",
+      "link": "https://www.techpowerup.com/gpuz/"
+    },
+    {
+      "id": "gsudo",
+      "winget": "gerardog.gsudo",
+      "name": "gerardog.gsudo",
+      "category": "Pro Tools",
+      "description": "",
+      "link": "https://github.com/gerardog/gsudo"
+    },
+    {
+      "id": "helium",
+      "winget": "ImputNet.Helium",
+      "name": "ImputNet.Helium",
+      "category": "Browsers",
+      "description": "",
+      "link": "https://helium.computer"
+    },
+    {
+      "id": "hugo",
+      "winget": "Hugo.Hugo.Extended",
+      "name": "Hugo.Hugo.Extended",
+      "category": "Development",
+      "description": "",
+      "link": "https://gohugo.io"
+    },
+    {
+      "id": "handbrake",
+      "winget": "HandBrake.HandBrake",
+      "name": "HandBrake.HandBrake",
+      "category": "Multimedia Tools",
+      "description": "",
+      "link": "https://handbrake.fr/"
+    },
+    {
+      "id": "heroiclauncher",
+      "winget": "HeroicGamesLauncher.HeroicGamesLauncher",
+      "name": "HeroicGamesLauncher.HeroicGamesLauncher",
+      "category": "Games",
+      "description": "",
+      "link": "https://heroicgameslauncher.com/"
+    },
+    {
+      "id": "hwinfo",
+      "winget": "REALiX.HWiNFO",
+      "name": "REALiX.HWiNFO",
+      "category": "Pro Tools",
+      "description": "",
+      "link": "https://www.hwinfo.com/"
+    },
+    {
+      "id": "hwmonitor",
+      "winget": "CPUID.HWMonitor",
+      "name": "CPUID.HWMonitor",
+      "category": "Pro Tools",
+      "description": "",
+      "link": "https://www.cpuid.com/softwares/hwmonitor.html"
+    },
+    {
+      "id": "imhex",
+      "winget": "WerWolv.ImHex",
+      "name": "WerWolv.ImHex",
+      "category": "Pro Tools",
+      "description": "",
+      "link": "https://imhex.werwolv.net/"
+    },
+    {
+      "id": "imageglass",
+      "winget": "DuongDieuPhap.ImageGlass",
+      "name": "DuongDieuPhap.ImageGlass",
+      "category": "Multimedia Tools",
+      "description": "",
+      "link": "https://imageglass.org/"
+    },
+    {
+      "id": "internetdownloadmanager",
+      "winget": "Tonec.InternetDownloadManager",
+      "name": "Tonec.InternetDownloadManager",
+      "category": "Utilities",
+      "description": "",
+      "link": "https://www.internetdownloadmanager.com/"
+    },
+    {
+      "id": "irfanview",
+      "winget": "IrfanSkiljan.IrfanView",
+      "name": "IrfanSkiljan.IrfanView",
+      "category": "Multimedia Tools",
+      "description": "",
+      "link": "https://irfanview.com/"
+    },
+    {
+      "id": "itch",
+      "winget": "ItchIo.Itch",
+      "name": "ItchIo.Itch",
+      "category": "Games",
+      "description": "",
+      "link": "https://itch.io/"
+    },
+    {
+      "id": "itunes",
+      "winget": "Apple.iTunes",
+      "name": "Apple.iTunes",
+      "category": "Multimedia Tools",
+      "description": "",
+      "link": "https://www.apple.com/itunes/"
+    },
+    {
+      "id": "java8",
+      "winget": "Amazon.Corretto.8.JDK",
+      "name": "Amazon.Corretto.8.JDK",
+      "category": "Development",
+      "description": "",
+      "link": "https://aws.amazon.com/corretto"
+    },
+    {
+      "id": "java21",
+      "winget": "Amazon.Corretto.21.JDK",
+      "name": "Amazon.Corretto.21.JDK",
+      "category": "Development",
+      "description": "",
+      "link": "https://aws.amazon.com/corretto"
+    },
+    {
+      "id": "java25",
+      "winget": "Amazon.Corretto.25.JDK",
+      "name": "Amazon.Corretto.25.JDK",
+      "category": "Development",
+      "description": "",
+      "link": "https://aws.amazon.com/corretto"
+    },
+    {
+      "id": "jellyfinmediaplayer",
+      "winget": "Jellyfin.JellyfinMediaPlayer",
+      "name": "Jellyfin.JellyfinMediaPlayer",
+      "category": "Selfhosted Tools",
+      "description": "",
+      "link": "https://jellyfin.org/"
+    },
+    {
+      "id": "jellyfinserver",
+      "winget": "Jellyfin.Server",
+      "name": "Jellyfin.Server",
+      "category": "Selfhosted Tools",
+      "description": "",
+      "link": "https://jellyfin.org/"
+    },
+    {
+      "id": "jetbrains",
+      "winget": "JetBrains.Toolbox",
+      "name": "JetBrains.Toolbox",
+      "category": "Development",
+      "description": "",
+      "link": "https://www.jetbrains.com/toolbox/"
+    },
+    {
+      "id": "jpegview",
+      "winget": "sylikc.JPEGView",
+      "name": "sylikc.JPEGView",
+      "category": "Utilities",
+      "description": "",
+      "link": "https://github.com/sylikc/jpegview"
+    },
+    {
+      "id": "joplin",
+      "winget": "Joplin.Joplin",
+      "name": "Joplin.Joplin",
+      "category": "Document",
+      "description": "",
+      "link": "https://joplinapp.org/"
+    },
+    {
+      "id": "keepassxc",
+      "winget": "KeePassXCTeam.KeePassXC",
+      "name": "KeePassXCTeam.KeePassXC",
+      "category": "Utilities",
+      "description": "",
+      "link": "https://keepassxc.org/"
+    },
+    {
+      "id": "klite",
+      "winget": "CodecGuide.K-LiteCodecPack.Standard",
+      "name": "CodecGuide.K-LiteCodecPack.Standard",
+      "category": "Multimedia Tools",
+      "description": "",
+      "link": "https://www.codecguide.com/"
+    },
+    {
+      "id": "kodi",
+      "winget": "XBMCFoundation.Kodi",
+      "name": "XBMCFoundation.Kodi",
+      "category": "Selfhosted Tools",
+      "description": "",
+      "link": "https://kodi.tv/"
+    },
+    {
+      "id": "lazygit",
+      "winget": "JesseDuffield.lazygit",
+      "name": "JesseDuffield.lazygit",
+      "category": "Development",
+      "description": "",
+      "link": "https://github.com/jesseduffield/lazygit/"
+    },
+    {
+      "id": "libreoffice",
+      "winget": "TheDocumentFoundation.LibreOffice",
+      "name": "TheDocumentFoundation.LibreOffice",
+      "category": "Document",
+      "description": "",
+      "link": "https://www.libreoffice.org/"
+    },
+    {
+      "id": "librewolf",
+      "winget": "LibreWolf.LibreWolf",
+      "name": "LibreWolf.LibreWolf",
+      "category": "Browsers",
+      "description": "",
+      "link": "https://librewolf.net/"
+    },
+    {
+      "id": "localsend",
+      "winget": "LocalSend.LocalSend",
+      "name": "LocalSend.LocalSend",
+      "category": "Selfhosted Tools",
+      "description": "",
+      "link": "https://localsend.org/"
+    },
+    {
+      "id": "mpc-qt",
+      "winget": "mpc-qt.mpc-qt",
+      "name": "mpc-qt.mpc-qt",
+      "category": "Multimedia Tools",
+      "description": "",
+      "link": "https://mpc-qt.github.io"
+    },
+    {
+      "id": "mpv",
+      "winget": "shinchiro.mpv",
+      "name": "shinchiro.mpv",
+      "category": "Multimedia Tools",
+      "description": "",
+      "link": "https://mpv.io/"
+    },
+    {
+      "id": "matrix",
+      "winget": "Element.Element",
+      "name": "Element.Element",
+      "category": "Communications",
+      "description": "",
+      "link": "https://element.io/"
+    },
+    {
+      "id": "minitoolpartitionwizard",
+      "winget": "MiniTool.PartitionWizard.Free",
+      "name": "MiniTool.PartitionWizard.Free",
+      "category": "Utilities",
+      "description": "",
+      "link": "https://www.partitionwizard.com/"
+    },
+    {
+      "id": "modrinth",
+      "winget": "Modrinth.ModrinthApp",
+      "name": "Modrinth.ModrinthApp",
+      "category": "Games",
+      "description": "",
+      "link": "https://modrinth.com/app"
+    },
+    {
+      "id": "moonlight",
+      "winget": "MoonlightGameStreamingProject.Moonlight",
+      "name": "MoonlightGameStreamingProject.Moonlight",
+      "category": "Selfhosted Tools",
+      "description": "",
+      "link": "https://moonlight-stream.org/"
+    },
+    {
+      "id": "mpchc",
+      "winget": "clsid2.mpc-hc",
+      "name": "clsid2.mpc-hc",
+      "category": "Multimedia Tools",
+      "description": "",
+      "link": "https://mpc-hc.org/"
+    },
+    {
+      "id": "msedgeredirect",
+      "winget": "rcmaehl.MSEdgeRedirect",
+      "name": "rcmaehl.MSEdgeRedirect",
+      "category": "Utilities",
+      "description": "",
+      "link": "https://github.com/rcmaehl/MSEdgeRedirect"
+    },
+    {
+      "id": "msiafterburner",
+      "winget": "Guru3D.Afterburner",
+      "name": "Guru3D.Afterburner",
+      "category": "Pro Tools",
+      "description": "",
+      "link": "https://www.msi.com/Landing/afterburner"
+    },
+    {
+      "id": "mullvadvpn",
+      "winget": "MullvadVPN.MullvadVPN",
+      "name": "MullvadVPN.MullvadVPN",
+      "category": "Pro Tools",
+      "description": "",
+      "link": "https://mullvad.net/"
+    },
+    {
+      "id": "mullvadbrowser",
+      "winget": "MullvadVPN.MullvadBrowser",
+      "name": "MullvadVPN.MullvadBrowser",
+      "category": "Browsers",
+      "description": "",
+      "link": "https://mullvad.net/browser"
+    },
+    {
+      "id": "nomacs",
+      "winget": "nomacs.nomacs",
+      "name": "nomacs.nomacs",
+      "category": "Multimedia Tools",
+      "description": "",
+      "link": "https://nomacs.org/"
+    },
+    {
+      "id": "nanazip",
+      "winget": "M2Team.NanaZip",
+      "name": "M2Team.NanaZip",
+      "category": "Utilities",
+      "description": "",
+      "link": "https://nanazip.org"
+    },
+    {
+      "id": "netbird",
+      "winget": "Netbird.Netbird",
+      "name": "Netbird.Netbird",
+      "category": "Selfhosted Tools",
+      "description": "",
+      "link": "https://netbird.io/"
+    },
+    {
+      "id": "tailscale",
+      "winget": "Tailscale.Tailscale",
+      "name": "Tailscale.Tailscale",
+      "category": "Pro Tools",
+      "description": "",
+      "link": "https://tailscale.com/"
+    },
+    {
+      "id": "naps2",
+      "winget": "Cyanfish.NAPS2",
+      "name": "Cyanfish.NAPS2",
+      "category": "Document",
+      "description": "",
+      "link": "https://www.naps2.com/"
+    },
+    {
+      "id": "neovim",
+      "winget": "Neovim.Neovim",
+      "name": "Neovim.Neovim",
+      "category": "Development",
+      "description": "",
+      "link": "https://neovim.io/"
+    },
+    {
+      "id": "nextclouddesktop",
+      "winget": "Nextcloud.NextcloudDesktop",
+      "name": "Nextcloud.NextcloudDesktop",
+      "category": "Selfhosted Tools",
+      "description": "",
+      "link": "https://nextcloud.com/install/#install-clients"
+    },
+    {
+      "id": "nmap",
+      "winget": "Insecure.Nmap",
+      "name": "Insecure.Nmap",
+      "category": "Pro Tools",
+      "description": "",
+      "link": "https://nmap.org/"
+    },
+    {
+      "id": "nodejs",
+      "winget": "OpenJS.NodeJS",
+      "name": "OpenJS.NodeJS",
+      "category": "Development",
+      "description": "",
+      "link": "https://nodejs.org/"
+    },
+    {
+      "id": "nodejslts",
+      "winget": "OpenJS.NodeJS.LTS",
+      "name": "OpenJS.NodeJS.LTS",
+      "category": "Development",
+      "description": "",
+      "link": "https://nodejs.org/"
+    },
+    {
+      "id": "pnpm",
+      "winget": "pnpm.pnpm",
+      "name": "pnpm.pnpm",
+      "category": "Development",
+      "description": "",
+      "link": "https://pnpm.io/"
+    },
+    {
+      "id": "notepadplus",
+      "winget": "Notepad++.Notepad++",
+      "name": "Notepad++.Notepad++",
+      "category": "Development",
+      "description": "",
+      "link": "https://notepad-plus-plus.org/"
+    },
+    {
+      "id": "nuget",
+      "winget": "Microsoft.NuGet",
+      "name": "Microsoft.NuGet",
+      "category": "Microsoft Tools",
+      "description": "",
+      "link": "https://www.nuget.org/"
+    },
+    {
+      "id": "nvclean",
+      "winget": "TechPowerUp.NVCleanstall",
+      "name": "TechPowerUp.NVCleanstall",
+      "category": "Utilities",
+      "description": "",
+      "link": "https://www.techpowerup.com/nvcleanstall/"
+    },
+    {
+      "id": "obs",
+      "winget": "OBSProject.OBSStudio",
+      "name": "OBSProject.OBSStudio",
+      "category": "Multimedia Tools",
+      "description": "",
+      "link": "https://obsproject.com/"
+    },
+    {
+      "id": "obsidian",
+      "winget": "Obsidian.Obsidian",
+      "name": "Obsidian.Obsidian",
+      "category": "Document",
+      "description": "",
+      "link": "https://obsidian.md/"
+    },
+    {
+      "id": "okular",
+      "winget": "KDE.Okular",
+      "name": "KDE.Okular",
+      "category": "Document",
+      "description": "",
+      "link": "https://okular.kde.org/"
+    },
+    {
+      "id": "onedrive",
+      "winget": "Microsoft.OneDrive",
+      "name": "Microsoft.OneDrive",
+      "category": "Microsoft Tools",
+      "description": "",
+      "link": "https://onedrive.live.com/"
+    },
+    {
+      "id": "onlyoffice",
+      "winget": "ONLYOFFICE.DesktopEditors",
+      "name": "ONLYOFFICE.DesktopEditors",
+      "category": "Document",
+      "description": "",
+      "link": "https://www.onlyoffice.com/desktop.aspx"
+    },
+    {
+      "id": "OPAutoClicker",
+      "winget": "OPAutoClicker.OPAutoClicker",
+      "name": "OPAutoClicker.OPAutoClicker",
+      "category": "Utilities",
+      "description": "",
+      "link": "https://www.opautoclicker.com"
+    },
+    {
+      "id": "opencode",
+      "winget": "SST.opencode",
+      "name": "SST.opencode",
+      "category": "Development",
+      "description": "",
+      "link": "https://opencode.ai/"
+    },
+    {
+      "id": "openrgb",
+      "winget": "OpenRGB.OpenRGB",
+      "name": "OpenRGB.OpenRGB",
+      "category": "Utilities",
+      "description": "",
+      "link": "https://openrgb.org/"
+    },
+    {
+      "id": "OpenVPN",
+      "winget": "OpenVPNTechnologies.OpenVPNConnect",
+      "name": "OpenVPNTechnologies.OpenVPNConnect",
+      "category": "Pro Tools",
+      "description": "",
+      "link": "https://openvpn.net/"
+    },
+    {
+      "id": "OVirtualBox",
+      "winget": "Oracle.VirtualBox",
+      "name": "Oracle.VirtualBox",
+      "category": "Utilities",
+      "description": "",
+      "link": "https://www.virtualbox.org/"
+    },
+    {
+      "id": "policyplus",
+      "winget": "Fleex255.PolicyPlus",
+      "name": "Fleex255.PolicyPlus",
+      "category": "Utilities",
+      "description": "",
+      "link": "https://github.com/Fleex255/PolicyPlus"
+    },
+    {
+      "id": "processexplorer",
+      "winget": "Microsoft.Sysinternals.ProcessExplorer",
+      "name": "Microsoft.Sysinternals.ProcessExplorer",
+      "category": "Microsoft Tools",
+      "description": "",
+      "link": "https://learn.microsoft.com/sysinternals/downloads/process-explorer"
+    },
+    {
+      "id": "Paintdotnet",
+      "winget": "dotPDN.PaintDotNet",
+      "name": "dotPDN.PaintDotNet",
+      "category": "Multimedia Tools",
+      "description": "",
+      "link": "https://www.getpaint.net/"
+    },
+    {
+      "id": "parsec",
+      "winget": "Parsec.Parsec",
+      "name": "Parsec.Parsec",
+      "category": "Utilities",
+      "description": "",
+      "link": "https://parsec.app/"
+    },
+    {
+      "id": "peazip",
+      "winget": "Giorgiotani.Peazip",
+      "name": "Giorgiotani.Peazip",
+      "category": "Utilities",
+      "description": "",
+      "link": "https://peazip.github.io/"
+    },
+    {
+      "id": "pdf-xchange",
+      "winget": "TrackerSoftware.PDF-XChangeEditor",
+      "name": "TrackerSoftware.PDF-XChangeEditor",
+      "category": "Document",
+      "description": "",
+      "link": "https://www.pdf-xchange.com/"
+    },
+    {
+      "id": "pdf24creator",
+      "winget": "geeksoftwareGmbH.PDF24Creator",
+      "name": "geeksoftwareGmbH.PDF24Creator",
+      "category": "Document",
+      "description": "",
+      "link": "https://tools.pdf24.org/en/creator"
+    },
+    {
+      "id": "pdfgear",
+      "winget": "PDFgear.PDFgear",
+      "name": "PDFgear.PDFgear",
+      "category": "Document",
+      "description": "",
+      "link": "https://www.pdfgear.com/"
+    },
+    {
+      "id": "pdfsam",
+      "winget": "PDFsam.PDFsam",
+      "name": "PDFsam.PDFsam",
+      "category": "Document",
+      "description": "",
+      "link": "https://pdfsam.org/"
+    },
+    {
+      "id": "playnite",
+      "winget": "Playnite.Playnite",
+      "name": "Playnite.Playnite",
+      "category": "Games",
+      "description": "",
+      "link": "https://playnite.link/"
+    },
+    {
+      "id": "plex",
+      "winget": "Plex.PlexMediaServer",
+      "name": "Plex.PlexMediaServer",
+      "category": "Selfhosted Tools",
+      "description": "",
+      "link": "https://www.plex.tv/your-media/"
+    },
+    {
+      "id": "plexdesktop",
+      "winget": "Plex.Plex",
+      "name": "Plex.Plex",
+      "category": "Selfhosted Tools",
+      "description": "",
+      "link": "https://www.plex.tv"
+    },
+    {
+      "id": "posh",
+      "winget": "JanDeDobbeleer.OhMyPosh",
+      "name": "JanDeDobbeleer.OhMyPosh",
+      "category": "Development",
+      "description": "",
+      "link": "https://ohmyposh.dev/"
+    },
+    {
+      "id": "postman",
+      "winget": "Postman.Postman",
+      "name": "Postman.Postman",
+      "category": "Development",
+      "description": "",
+      "link": "https://www.postman.com/downloads/"
+    },
+    {
+      "id": "powershell",
+      "winget": "Microsoft.PowerShell",
+      "name": "Microsoft.PowerShell",
+      "category": "Microsoft Tools",
+      "description": "",
+      "link": "https://github.com/PowerShell/PowerShell"
+    },
+    {
+      "id": "powertoys",
+      "winget": "Microsoft.PowerToys",
+      "name": "Microsoft.PowerToys",
+      "category": "Microsoft Tools",
+      "description": "",
+      "link": "https://github.com/microsoft/PowerToys"
+    },
+    {
+      "id": "prismlauncher",
+      "winget": "PrismLauncher.PrismLauncher",
+      "name": "PrismLauncher.PrismLauncher",
+      "category": "Games",
+      "description": "",
+      "link": "https://prismlauncher.org/"
+    },
+    {
+      "id": "processlasso",
+      "winget": "BitSum.ProcessLasso",
+      "name": "BitSum.ProcessLasso",
+      "category": "Utilities",
+      "description": "",
+      "link": "https://bitsum.com/"
+    },
+    {
+      "id": "protonauth",
+      "winget": "Proton.ProtonAuthenticator",
+      "name": "Proton.ProtonAuthenticator",
+      "category": "Utilities",
+      "description": "",
+      "link": "https://proton.me/authenticator"
+    },
+    {
+      "id": "protonmail",
+      "winget": "Proton.ProtonMail",
+      "name": "Proton.ProtonMail",
+      "category": "Communications",
+      "description": "",
+      "link": "https://proton.me/mail"
+    },
+    {
+      "id": "protondrive",
+      "winget": "Proton.ProtonDrive",
+      "name": "Proton.ProtonDrive",
+      "category": "Utilities",
+      "description": "",
+      "link": "https://proton.me/drive"
+    },
+    {
+      "id": "protonpass",
+      "winget": "Proton.ProtonPass",
+      "name": "Proton.ProtonPass",
+      "category": "Utilities",
+      "description": "",
+      "link": "https://proton.me/pass"
+    },
+    {
+      "id": "protonvpn",
+      "winget": "Proton.ProtonVPN",
+      "name": "Proton.ProtonVPN",
+      "category": "Pro Tools",
+      "description": "",
+      "link": "https://protonvpn.com/"
+    },
+    {
+      "id": "processmonitor",
+      "winget": "Microsoft.Sysinternals.ProcessMonitor",
+      "name": "Microsoft.Sysinternals.ProcessMonitor",
+      "category": "Microsoft Tools",
+      "description": "",
+      "link": "https://docs.microsoft.com/en-us/sysinternals/downloads/procmon"
+    },
+    {
+      "id": "pstools",
+      "winget": "Microsoft.Sysinternals.PsTools",
+      "name": "Microsoft.Sysinternals.PsTools",
+      "category": "Microsoft Tools",
+      "description": "",
+      "link": "https://learn.microsoft.com/en-us/sysinternals/downloads/pstools"
+    },
+    {
+      "id": "putty",
+      "winget": "PuTTY.PuTTY",
+      "name": "PuTTY.PuTTY",
+      "category": "Pro Tools",
+      "description": "",
+      "link": "https://www.chiark.greenend.org.uk/~sgtatham/putty/"
+    },
+    {
+      "id": "python3",
+      "winget": "Python.Python.3.14",
+      "name": "Python.Python.3.14",
+      "category": "Development",
+      "description": "",
+      "link": "https://www.python.org/"
+    },
+    {
+      "id": "qbittorrent",
+      "winget": "qBittorrent.qBittorrent",
+      "name": "qBittorrent.qBittorrent",
+      "category": "Utilities",
+      "description": "",
+      "link": "https://www.qbittorrent.org/"
+    },
+    {
+      "id": "qownnotes",
+      "winget": "pbek.QOwnNotes",
+      "name": "pbek.QOwnNotes",
+      "category": "Document",
+      "description": "",
+      "link": "https://www.qownnotes.org/"
+    },
+    {
+      "id": "qtox",
+      "winget": "Tox.qTox",
+      "name": "Tox.qTox",
+      "category": "Communications",
+      "description": "",
+      "link": "https://qtox.github.io/"
+    },
+    {
+      "id": "revo",
+      "winget": "RevoUninstaller.RevoUninstaller",
+      "name": "RevoUninstaller.RevoUninstaller",
+      "category": "Utilities",
+      "description": "",
+      "link": "https://www.revouninstaller.com/"
+    },
+    {
+      "id": "WiseProgramUninstaller",
+      "winget": "WiseCleaner.WiseProgramUninstaller",
+      "name": "WiseCleaner.WiseProgramUninstaller",
+      "category": "Utilities",
+      "description": "",
+      "link": "https://www.wisecleaner.com/wise-program-uninstaller.html"
+    },
+    {
+      "id": "rufus",
+      "winget": "Rufus.Rufus",
+      "name": "Rufus.Rufus",
+      "category": "Pro Tools",
+      "description": "",
+      "link": "https://rufus.ie/"
+    },
+    {
+      "id": "rustlang",
+      "winget": "Rustlang.Rust.MSVC",
+      "name": "Rustlang.Rust.MSVC",
+      "category": "Development",
+      "description": "",
+      "link": "https://www.rust-lang.org/"
+    },
+    {
+      "id": "sdio",
+      "winget": "GlennDelahoy.SnappyDriverInstallerOrigin",
+      "name": "GlennDelahoy.SnappyDriverInstallerOrigin",
+      "category": "Utilities",
+      "description": "",
+      "link": "https://www.glenn.delahoy.com/snappy-driver-installer-origin/"
+    },
+    {
+      "id": "sharex",
+      "winget": "ShareX.ShareX",
+      "name": "ShareX.ShareX",
+      "category": "Multimedia Tools",
+      "description": "",
+      "link": "https://getsharex.com/"
+    },
+    {
+      "id": "nilesoftShell",
+      "winget": "Nilesoft.Shell",
+      "name": "Nilesoft.Shell",
+      "category": "Utilities",
+      "description": "",
+      "link": "https://nilesoft.org/"
+    },
+    {
+      "id": "systeminformer",
+      "winget": "WinsiderSS.SystemInformer",
+      "name": "WinsiderSS.SystemInformer",
+      "category": "Pro Tools",
+      "description": "",
+      "link": "https://systeminformer.com/"
+    },
+    {
+      "id": "signal",
+      "winget": "OpenWhisperSystems.Signal",
+      "name": "OpenWhisperSystems.Signal",
+      "category": "Communications",
+      "description": "",
+      "link": "https://signal.org/"
+    },
+    {
+      "id": "signalrgb",
+      "winget": "WhirlwindFX.SignalRgb",
+      "name": "WhirlwindFX.SignalRgb",
+      "category": "Utilities",
+      "description": "",
+      "link": "https://www.signalrgb.com/"
+    },
+    {
+      "id": "simplenote",
+      "winget": "Automattic.Simplenote",
+      "name": "Automattic.Simplenote",
+      "category": "Document",
+      "description": "",
+      "link": "https://simplenote.com/"
+    },
+    {
+      "id": "simplewall",
+      "winget": "Henry++.simplewall",
+      "name": "Henry++.simplewall",
+      "category": "Pro Tools",
+      "description": "",
+      "link": "https://github.com/henrypp/simplewall"
+    },
+    {
+      "id": "slack",
+      "winget": "SlackTechnologies.Slack",
+      "name": "SlackTechnologies.Slack",
+      "category": "Communications",
+      "description": "",
+      "link": "https://slack.com/"
+    },
+    {
+      "id": "startallback",
+      "winget": "StartIsBack.StartAllBack",
+      "name": "StartIsBack.StartAllBack",
+      "category": "Utilities",
+      "description": "",
+      "link": "https://www.startallback.com/"
+    },
+    {
+      "id": "starship",
+      "winget": "Starship.Starship",
+      "name": "Starship.Starship",
+      "category": "Development",
+      "description": "",
+      "link": "https://starship.rs/"
+    },
+    {
+      "id": "steam",
+      "winget": "Valve.Steam",
+      "name": "Valve.Steam",
+      "category": "Games",
+      "description": "",
+      "link": "https://store.steampowered.com/about/"
+    },
+    {
+      "id": "roblox",
+      "winget": "Roblox.Roblox",
+      "name": "Roblox.Roblox",
+      "category": "Games",
+      "description": "",
+      "link": "https://www.roblox.com/"
+    },
+    {
+      "id": "sublimetext",
+      "winget": "SublimeHQ.SublimeText.4",
+      "name": "SublimeHQ.SublimeText.4",
+      "category": "Development",
+      "description": "",
+      "link": "https://www.sublimetext.com/"
+    },
+    {
+      "id": "sumatra",
+      "winget": "SumatraPDF.SumatraPDF",
+      "name": "SumatraPDF.SumatraPDF",
+      "category": "Document",
+      "description": "",
+      "link": "https://www.sumatrapdfreader.org/free-pdf-reader.html"
+    },
+    {
+      "id": "sunshine",
+      "winget": "LizardByte.Sunshine",
+      "name": "LizardByte.Sunshine",
+      "category": "Selfhosted Tools",
+      "description": "",
+      "link": "https://app.lizardbyte.dev/Sunshine/"
+    },
+    {
+      "id": "synctrayzor",
+      "winget": "GermanCoding.SyncTrayzor",
+      "name": "GermanCoding.SyncTrayzor",
+      "category": "Selfhosted Tools",
+      "description": "",
+      "link": "https://github.com/GermanCoding/SyncTrayzor"
+    },
+    {
+      "id": "syncthing",
+      "winget": "Syncthing.Syncthing",
+      "name": "Syncthing.Syncthing",
+      "category": "Selfhosted Tools",
+      "description": "",
+      "link": "https://syncthing.net/"
+    },
+    {
+      "id": "tcpview",
+      "winget": "Microsoft.Sysinternals.TCPView",
+      "name": "Microsoft.Sysinternals.TCPView",
+      "category": "Microsoft Tools",
+      "description": "",
+      "link": "https://docs.microsoft.com/en-us/sysinternals/downloads/tcpview"
+    },
+    {
+      "id": "teams",
+      "winget": "Microsoft.Teams",
+      "name": "Microsoft.Teams",
+      "category": "Communications",
+      "description": "",
+      "link": "https://www.microsoft.com/en-us/microsoft-teams/group-chat-software"
+    },
+    {
+      "id": "teamviewer",
+      "winget": "TeamViewer.TeamViewer",
+      "name": "TeamViewer.TeamViewer",
+      "category": "Utilities",
+      "description": "",
+      "link": "https://www.teamviewer.com/"
+    },
+    {
+      "id": "teamspeak3",
+      "winget": "TeamSpeakSystems.TeamSpeakClient",
+      "name": "TeamSpeakSystems.TeamSpeakClient",
+      "category": "Communications",
+      "description": "",
+      "link": "https://www.teamspeak.com/"
+    },
+    {
+      "id": "teamspeak6",
+      "winget": "TeamSpeakSystems.TeamSpeakClient.Beta.6",
+      "name": "TeamSpeakSystems.TeamSpeakClient.Beta.6",
+      "category": "Communications",
+      "description": "",
+      "link": "https://www.teamspeak.com/"
+    },
+    {
+      "id": "telegram",
+      "winget": "Telegram.TelegramDesktop",
+      "name": "Telegram.TelegramDesktop",
+      "category": "Communications",
+      "description": "",
+      "link": "https://telegram.org/"
+    },
+    {
+      "id": "terminal",
+      "winget": "Microsoft.WindowsTerminal",
+      "name": "Microsoft.WindowsTerminal",
+      "category": "Microsoft Tools",
+      "description": "",
+      "link": "https://aka.ms/terminal"
+    },
+    {
+      "id": "thunderbird",
+      "winget": "Mozilla.Thunderbird",
+      "name": "Mozilla.Thunderbird",
+      "category": "Communications",
+      "description": "",
+      "link": "https://www.thunderbird.net/"
+    },
+    {
+      "id": "betterbird",
+      "winget": "Betterbird.Betterbird",
+      "name": "Betterbird.Betterbird",
+      "category": "Communications",
+      "description": "",
+      "link": "https://www.betterbird.eu/"
+    },
+    {
+      "id": "tor",
+      "winget": "TorProject.TorBrowser",
+      "name": "TorProject.TorBrowser",
+      "category": "Browsers",
+      "description": "",
+      "link": "https://www.torproject.org/"
+    },
+    {
+      "id": "totalcommander",
+      "winget": "Ghisler.TotalCommander",
+      "name": "Ghisler.TotalCommander",
+      "category": "Utilities",
+      "description": "",
+      "link": "https://www.ghisler.com/"
+    },
+    {
+      "id": "treesize",
+      "winget": "JAMSoftware.TreeSize.Free",
+      "name": "JAMSoftware.TreeSize.Free",
+      "category": "Utilities",
+      "description": "",
+      "link": "https://www.jam-software.com/treesize_free/"
+    },
+    {
+      "id": "ttaskbar",
+      "winget": "CharlesMilette.TranslucentTB",
+      "name": "CharlesMilette.TranslucentTB",
+      "category": "Utilities",
+      "description": "",
+      "link": "https://translucenttb.github.io"
+    },
+    {
+      "id": "ubisoft",
+      "winget": "Ubisoft.Connect",
+      "name": "Ubisoft.Connect",
+      "category": "Games",
+      "description": "",
+      "link": "https://ubisoftconnect.com/"
+    },
+    {
+      "id": "ungoogled",
+      "winget": "eloston.ungoogled-chromium",
+      "name": "eloston.ungoogled-chromium",
+      "category": "Browsers",
+      "description": "",
+      "link": "https://github.com/Eloston/ungoogled-chromium"
+    },
+    {
+      "id": "unity",
+      "winget": "Unity.UnityHub",
+      "name": "Unity.UnityHub",
+      "category": "Development",
+      "description": "",
+      "link": "https://unity.com/"
+    },
+    {
+      "id": "vagrant",
+      "winget": "Hashicorp.Vagrant",
+      "name": "Hashicorp.Vagrant",
+      "category": "Development",
+      "description": "",
+      "link": "https://developer.hashicorp.com/vagrant"
+    },
+    {
+      "id": "everything",
+      "winget": "voidtools.Everything",
+      "name": "voidtools.Everything",
+      "category": "Utilities",
+      "description": "",
+      "link": "https://www.voidtools.com/"
+    },
+    {
+      "id": "vc2015_32",
+      "winget": "Microsoft.VCRedist.2015+.x86",
+      "name": "Microsoft.VCRedist.2015+.x86",
+      "category": "Microsoft Tools",
+      "description": "",
+      "link": "https://support.microsoft.com/en-us/help/2977003/the-latest-supported-visual-c-downloads"
+    },
+    {
+      "id": "vc2015_64",
+      "winget": "Microsoft.VCRedist.2015+.x64",
+      "name": "Microsoft.VCRedist.2015+.x64",
+      "category": "Microsoft Tools",
+      "description": "",
+      "link": "https://support.microsoft.com/en-us/help/2977003/the-latest-supported-visual-c-downloads"
+    },
+    {
+      "id": "ventoy",
+      "winget": "Ventoy.Ventoy",
+      "name": "Ventoy.Ventoy",
+      "category": "Pro Tools",
+      "description": "",
+      "link": "https://www.ventoy.net/"
+    },
+    {
+      "id": "vesktop",
+      "winget": "Vencord.Vesktop",
+      "name": "Vencord.Vesktop",
+      "category": "Communications",
+      "description": "",
+      "link": "https://vesktop.dev"
+    },
+    {
+      "id": "viber",
+      "winget": "Rakuten.Viber",
+      "name": "Rakuten.Viber",
+      "category": "Communications",
+      "description": "",
+      "link": "https://www.viber.com/"
+    },
+    {
+      "id": "visualstudio2022",
+      "winget": "Microsoft.VisualStudio.2022.Community",
+      "name": "Microsoft.VisualStudio.2022.Community",
+      "category": "Development",
+      "description": "",
+      "link": "https://visualstudio.microsoft.com/"
+    },
+    {
+      "id": "visualstudio2026",
+      "winget": "Microsoft.VisualStudio.Community",
+      "name": "Microsoft.VisualStudio.Community",
+      "category": "Development",
+      "description": "",
+      "link": "https://visualstudio.microsoft.com/"
+    },
+    {
+      "id": "vivaldi",
+      "winget": "Vivaldi.Vivaldi",
+      "name": "Vivaldi.Vivaldi",
+      "category": "Browsers",
+      "description": "",
+      "link": "https://vivaldi.com/"
+    },
+    {
+      "id": "vlc",
+      "winget": "VideoLAN.VLC",
+      "name": "VideoLAN.VLC",
+      "category": "Multimedia Tools",
+      "description": "",
+      "link": "https://www.videolan.org/vlc/"
+    },
+    {
+      "id": "vrdesktopstreamer",
+      "winget": "VirtualDesktop.Streamer",
+      "name": "VirtualDesktop.Streamer",
+      "category": "Games",
+      "description": "",
+      "link": "https://www.vrdesktop.net/"
+    },
+    {
+      "id": "vscode",
+      "winget": "Microsoft.VisualStudioCode",
+      "name": "Microsoft.VisualStudioCode",
+      "category": "Development",
+      "description": "",
+      "link": "https://code.visualstudio.com/"
+    },
+    {
+      "id": "vscodium",
+      "winget": "VSCodium.VSCodium",
+      "name": "VSCodium.VSCodium",
+      "category": "Development",
+      "description": "",
+      "link": "https://vscodium.com/"
+    },
+    {
+      "id": "waterfox",
+      "winget": "Waterfox.Waterfox",
+      "name": "Waterfox.Waterfox",
+      "category": "Browsers",
+      "description": "",
+      "link": "https://www.waterfox.net/"
+    },
+    {
+      "id": "whatsapp",
+      "winget": "msstore:9NKSQGP7F2NH",
+      "name": "msstore:9NKSQGP7F2NH",
+      "category": "Communications",
+      "description": "",
+      "link": "https://www.whatsapp.com/download"
+    },
+    {
+      "id": "wingetui",
+      "winget": "Devolutions.UniGetUI",
+      "name": "Devolutions.UniGetUI",
+      "category": "Utilities",
+      "description": "",
+      "link": "https://devolutions.net/unigetui/"
+    },
+    {
+      "id": "winrar",
+      "winget": "RARLab.WinRAR",
+      "name": "RARLab.WinRAR",
+      "category": "Utilities",
+      "description": "",
+      "link": "https://www.win-rar.com/"
+    },
+    {
+      "id": "winscp",
+      "winget": "WinSCP.WinSCP",
+      "name": "WinSCP.WinSCP",
+      "category": "Pro Tools",
+      "description": "",
+      "link": "https://winscp.net/"
+    },
+    {
+      "id": "wireguard",
+      "winget": "WireGuard.WireGuard",
+      "name": "WireGuard.WireGuard",
+      "category": "Pro Tools",
+      "description": "",
+      "link": "https://www.wireguard.com/"
+    },
+    {
+      "id": "wireshark",
+      "winget": "WiresharkFoundation.Wireshark",
+      "name": "WiresharkFoundation.Wireshark",
+      "category": "Pro Tools",
+      "description": "",
+      "link": "https://www.wireshark.org/"
+    },
+    {
+      "id": "wiztree",
+      "winget": "AntibodySoftware.WizTree",
+      "name": "AntibodySoftware.WizTree",
+      "category": "Utilities",
+      "description": "",
+      "link": "https://wiztreefree.com/"
+    },
+    {
+      "id": "xeheditor",
+      "winget": "MHNexus.HxD",
+      "name": "MHNexus.HxD",
+      "category": "Utilities",
+      "description": "",
+      "link": "https://mh-nexus.de/en/hxd/"
+    },
+    {
+      "id": "xournal",
+      "winget": "Xournal++.Xournal++",
+      "name": "Xournal++.Xournal++",
+      "category": "Document",
+      "description": "",
+      "link": "https://xournalpp.github.io/"
+    },
+    {
+      "id": "yarn",
+      "winget": "Yarn.Yarn",
+      "name": "Yarn.Yarn",
+      "category": "Development",
+      "description": "",
+      "link": "https://yarnpkg.com/"
+    },
+    {
+      "id": "zoom",
+      "winget": "Zoom.Zoom",
+      "name": "Zoom.Zoom",
+      "category": "Communications",
+      "description": "",
+      "link": "https://zoom.us/"
+    },
+    {
+      "id": "uv",
+      "winget": "astral-sh.uv",
+      "name": "astral-sh.uv",
+      "category": "Development",
+      "description": "",
+      "link": "https://docs.astral.sh/uv/getting-started/installation/"
+    },
+    {
+      "id": "tightvnc",
+      "winget": "GlavSoft.TightVNC",
+      "name": "GlavSoft.TightVNC",
+      "category": "Utilities",
+      "description": "",
+      "link": "https://www.tightvnc.com/"
+    },
+    {
+      "id": "glazewm",
+      "winget": "glzr-io.glazewm",
+      "name": "glzr-io.glazewm",
+      "category": "Utilities",
+      "description": "",
+      "link": "https://github.com/glzr-io/glazewm"
+    },
+    {
+      "id": "Overwolf",
+      "winget": "Overwolf.CurseForge",
+      "name": "Overwolf.CurseForge",
+      "category": "Games",
+      "description": "",
+      "link": "https://www.overwolf.com/app/overwolf-curseforge"
+    },
+    {
+      "id": "OFGB",
+      "winget": "xM4ddy.OFGB",
+      "name": "xM4ddy.OFGB",
+      "category": "Utilities",
+      "description": "",
+      "link": "https://github.com/xM4ddy/OFGB"
+    },
+    {
+      "id": "ZenBrowser",
+      "winget": "Zen-Team.Zen-Browser",
+      "name": "Zen-Team.Zen-Browser",
+      "category": "Browsers",
+      "description": "",
+      "link": "https://zen-browser.app/"
+    },
+    {
+      "id": "Zed",
+      "winget": "ZedIndustries.Zed",
+      "name": "ZedIndustries.Zed",
+      "category": "Development",
+      "description": "",
+      "link": "https://zed.dev/"
+    },
+    {
+      "id": "zotero",
+      "winget": "DigitalScholar.Zotero",
+      "name": "DigitalScholar.Zotero",
+      "category": "Document",
+      "description": "",
+      "link": "https://www.zotero.org/"
+    },
+    {
+      "id": "deskflow",
+      "winget": "Deskflow.Deskflow",
+      "name": "Deskflow.Deskflow",
+      "category": "Utilities",
+      "description": "",
+      "link": "https://github.com/deskflow/deskflow"
+    },
+    {
+      "id": "Ruby",
+      "winget": "RubyInstallerTeam.Ruby.4.0",
+      "name": "RubyInstallerTeam.Ruby.4.0",
+      "category": "Development",
+      "description": "",
+      "link": "https://rubyinstaller.org/"
+    },
+    {
+      "id": "Lua",
+      "winget": "rjpcomputing.luaforwindows",
+      "name": "rjpcomputing.luaforwindows",
+      "category": "Development",
+      "description": "",
+      "link": "https://github.com/rjpcomputing/luaforwindows"
+    },
+    {
+      "id": "CloudflareWARP",
+      "winget": "Cloudflare.Warp",
+      "name": "Cloudflare.Warp",
+      "category": "Utilities",
+      "description": "",
+      "link": "https://one.one.one.one"
+    }
+  ]
+}

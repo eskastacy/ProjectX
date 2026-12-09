@@ -24,6 +24,7 @@ $items = @(
     'pasang_projectx.ps1',
     'jalankan_projectx.ps1',
     'README.md',
+    'THIRD-PARTY-NOTICES.md',
     'requirements.txt'
 )
 

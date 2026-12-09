@@ -1,0 +1,354 @@
+{
+  "license": "MIT (winutil)",
+  "items": [
+    {
+      "id": "WPFFeaturesdotnet",
+      "name": ".NET Framework (Versions 2, 3, 4) - Enable",
+      "category": "Features",
+      "type": "Button",
+      "features": [
+        "NetFx4-AdvSrvs",
+        "NetFx3"
+      ],
+      "script": "",
+      "function": "",
+      "description_en": ".NET and .NET Framework is a developer platform made up of tools, programming languages, and libraries for building many different types of applications."
+    },
+    {
+      "id": "WPFFixesNTPPool",
+      "name": "NTP Server - Enable",
+      "category": "Fixes",
+      "type": "Button",
+      "features": [],
+      "script": "",
+      "function": "Invoke-WPFFixesNTPPool",
+      "description_en": "Replaces the default Windows NTP server (time.windows.com) with pool.ntp.org for improved time synchronization accuracy and reliability."
+    },
+    {
+      "id": "WPFFeatureshyperv",
+      "name": "Hyper-V - Enable",
+      "category": "Features",
+      "type": "Button",
+      "features": [
+        "Microsoft-Hyper-V-All"
+      ],
+      "script": "",
+      "function": "",
+      "description_en": "Hyper-V is a hardware virtualization product developed by Microsoft that allows users to create and manage virtual machines."
+    },
+    {
+      "id": "WPFFeatureslegacymedia",
+      "name": "Legacy Media Components (WMP, DirectPlay) - Enable",
+      "category": "Features",
+      "type": "Button",
+      "features": [
+        "WindowsMediaPlayer",
+        "MediaPlayback",
+        "DirectPlay",
+        "LegacyComponents"
+      ],
+      "script": "",
+      "function": "",
+      "description_en": "Enables legacy programs from previous versions of Windows."
+    },
+    {
+      "id": "WPFFeaturewsl",
+      "name": "Windows Subsystem for Linux (WSL) - Enable",
+      "category": "Features",
+      "type": "Button",
+      "features": [
+        "VirtualMachinePlatform",
+        "Microsoft-Windows-Subsystem-Linux"
+      ],
+      "script": "",
+      "function": "",
+      "description_en": "Windows Subsystem for Linux is an optional feature of Windows that allows Linux programs to run natively on Windows without the need for a separate virtual machine or dual booting."
+    },
+    {
+      "id": "WPFFeaturenfs",
+      "name": "Network File System (NFS) - Enable",
+      "category": "Features",
+      "type": "Button",
+      "features": [
+        "ServicesForNFS-ClientOnly",
+        "ClientForNFS-Infrastructure",
+        "NFS-Administration"
+      ],
+      "script": "nfsadmin client stop\nSet-ItemProperty -Path 'HKLM:\\SOFTWARE\\Microsoft\\ClientForNFS\\CurrentVersion\\Default' -Name 'AnonymousUID' -Type DWord -Value 0\nSet-ItemProperty -Path 'HKLM:\\SOFTWARE\\Microsoft\\ClientForNFS\\CurrentVersion\\Default' -Name 'AnonymousGID' -Type DWord -Value 0\nnfsadmin client start\nnfsadmin client localhost config fileaccess=755 SecFlavors=+sys -krb5 -krb5i",
+      "function": "",
+      "description_en": "Network File System (NFS) is a mechanism for storing files on a network."
+    },
+    {
+      "id": "WPFFeatureRegBackup",
+      "name": "Registry Backup (Daily Task 12:30am) - Enable",
+      "category": "Features",
+      "type": "Button",
+      "features": [],
+      "script": "New-ItemProperty -Path 'HKLM:\\SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Configuration Manager' -Name 'EnablePeriodicBackup' -Type DWord -Value 1 -Force\n      New-ItemProperty -Path 'HKLM:\\SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Configuration Manager' -Name 'BackupCount' -Type DWord -Value 2 -Force\n      $action = New-ScheduledTaskAction -Execute 'schtasks' -Argument '/run /i /tn \"\\Microsoft\\Windows\\Registry\\RegIdleBackup\"'\n      $trigger = New-ScheduledTaskTrigger -Daily -At 00:30\n      Register-ScheduledTask -Action $action -Trigger $trigger -TaskName 'AutoRegBackup' -Description 'Create System Registry Backups' -User 'System'",
+      "function": "",
+      "description_en": "Enables daily registry backup, previously disabled by Microsoft in Windows 10 1803."
+    },
+    {
+      "id": "WPFFeatureEnableLegacyRecovery",
+      "name": "Legacy F8 Boot Recovery - Enable",
+      "category": "Features",
+      "type": "Button",
+      "features": [],
+      "script": "bcdedit /set bootmenupolicy legacy",
+      "function": "",
+      "description_en": "Enables Advanced Boot Options screen that lets you start Windows in advanced troubleshooting modes."
+    },
+    {
+      "id": "WPFFeatureDisableLegacyRecovery",
+      "name": "Legacy F8 Boot Recovery - Disable",
+      "category": "Features",
+      "type": "Button",
+      "features": [],
+      "script": "bcdedit /set bootmenupolicy standard",
+      "function": "",
+      "description_en": "Disables Advanced Boot Options screen that lets you start Windows in advanced troubleshooting modes."
+    },
+    {
+      "id": "WPFFeaturesSandbox",
+      "name": "Windows Sandbox - Enable",
+      "category": "Features",
+      "type": "Button",
+      "features": [
+        "Containers-DisposableClientVM"
+      ],
+      "script": "",
+      "function": "",
+      "description_en": "Windows Sandbox is a lightweight virtual machine that provides a temporary desktop environment to safely run applications and programs in isolation."
+    },
+    {
+      "id": "WPFFeatureInstall",
+      "name": "Install Features",
+      "category": "Features",
+      "type": "Button",
+      "features": [],
+      "script": "",
+      "function": "Invoke-WPFFeatureInstall",
+      "description_en": ""
+    },
+    {
+      "id": "WPFPanelAutologin",
+      "name": "AutoLogon - Run",
+      "category": "Fixes",
+      "type": "Button",
+      "features": [],
+      "script": "",
+      "function": "Invoke-WPFPanelAutologin",
+      "description_en": ""
+    },
+    {
+      "id": "WPFFixesUpdate",
+      "name": "Windows Update - Reset",
+      "category": "Fixes",
+      "type": "Button",
+      "features": [],
+      "script": "",
+      "function": "Invoke-WPFFixesUpdate",
+      "description_en": ""
+    },
+    {
+      "id": "WPFFixesNetwork",
+      "name": "Network - Reset",
+      "category": "Fixes",
+      "type": "Button",
+      "features": [],
+      "script": "",
+      "function": "Invoke-WPFFixesNetwork",
+      "description_en": ""
+    },
+    {
+      "id": "WPFPanelDISM",
+      "name": "System Corruption Scan - Run",
+      "category": "Fixes",
+      "type": "Button",
+      "features": [],
+      "script": "",
+      "function": "Invoke-WPFSystemRepair",
+      "description_en": ""
+    },
+    {
+      "id": "WPFFixesWinget",
+      "name": "WinGet - Reinstall",
+      "category": "Fixes",
+      "type": "Button",
+      "features": [],
+      "script": "",
+      "function": "Invoke-WPFFixesWinget",
+      "description_en": ""
+    },
+    {
+      "id": "WPFPanelComputer",
+      "name": "Computer Management",
+      "category": "Legacy Windows Panels",
+      "type": "Button",
+      "features": [],
+      "script": "compmgmt.msc",
+      "function": "",
+      "description_en": ""
+    },
+    {
+      "id": "WPFPanelControl",
+      "name": "Control Panel",
+      "category": "Legacy Windows Panels",
+      "type": "Button",
+      "features": [],
+      "script": "control",
+      "function": "",
+      "description_en": ""
+    },
+    {
+      "id": "WPFPanelMouse",
+      "name": "Mouse Properties",
+      "category": "Legacy Windows Panels",
+      "type": "Button",
+      "features": [],
+      "script": "main.cpl",
+      "function": "",
+      "description_en": ""
+    },
+    {
+      "id": "WPFPanelNetwork",
+      "name": "Network Connections",
+      "category": "Legacy Windows Panels",
+      "type": "Button",
+      "features": [],
+      "script": "ncpa.cpl",
+      "function": "",
+      "description_en": ""
+    },
+    {
+      "id": "WPFPanelPower",
+      "name": "Power Panel",
+      "category": "Legacy Windows Panels",
+      "type": "Button",
+      "features": [],
+      "script": "powercfg.cpl",
+      "function": "",
+      "description_en": ""
+    },
+    {
+      "id": "WPFPanelPrinter",
+      "name": "Printer Panel",
+      "category": "Legacy Windows Panels",
+      "type": "Button",
+      "features": [],
+      "script": "Start-Process 'shell:::{A8A91A66-3A7D-4424-8D24-04E180695C7A}'",
+      "function": "",
+      "description_en": ""
+    },
+    {
+      "id": "WPFPanelPrograms",
+      "name": "Programs and Features",
+      "category": "Legacy Windows Panels",
+      "type": "Button",
+      "features": [],
+      "script": "appwiz.cpl",
+      "function": "",
+      "description_en": ""
+    },
+    {
+      "id": "WPFPanelRegion",
+      "name": "Region",
+      "category": "Legacy Windows Panels",
+      "type": "Button",
+      "features": [],
+      "script": "intl.cpl",
+      "function": "",
+      "description_en": ""
+    },
+    {
+      "id": "WPFPanelSecurity",
+      "name": "Security and Maintenance",
+      "category": "Legacy Windows Panels",
+      "type": "Button",
+      "features": [],
+      "script": "wscui.cpl",
+      "function": "",
+      "description_en": ""
+    },
+    {
+      "id": "WPFPanelSound",
+      "name": "Sound Settings",
+      "category": "Legacy Windows Panels",
+      "type": "Button",
+      "features": [],
+      "script": "mmsys.cpl",
+      "function": "",
+      "description_en": ""
+    },
+    {
+      "id": "WPFPanelSystem",
+      "name": "System Properties",
+      "category": "Legacy Windows Panels",
+      "type": "Button",
+      "features": [],
+      "script": "sysdm.cpl",
+      "function": "",
+      "description_en": ""
+    },
+    {
+      "id": "WPFPanelTimedate",
+      "name": "Time and Date",
+      "category": "Legacy Windows Panels",
+      "type": "Button",
+      "features": [],
+      "script": "timedate.cpl",
+      "function": "",
+      "description_en": ""
+    },
+    {
+      "id": "WPFPanelFirewall",
+      "name": "Windows Defender Firewall",
+      "category": "Legacy Windows Panels",
+      "type": "Button",
+      "features": [],
+      "script": "firewall.cpl",
+      "function": "",
+      "description_en": ""
+    },
+    {
+      "id": "WPFPanelRestore",
+      "name": "Windows Restore",
+      "category": "Legacy Windows Panels",
+      "type": "Button",
+      "features": [],
+      "script": "rstrui.exe",
+      "function": "",
+      "description_en": ""
+    },
+    {
+      "id": "WPFWinUtilInstallPSProfile",
+      "name": "CTT PowerShell Profile - Install",
+      "category": "Powershell Profile Powershell 7+ Only",
+      "type": "Button",
+      "features": [],
+      "script": "",
+      "function": "Invoke-WinUtilInstallPSProfile",
+      "description_en": ""
+    },
+    {
+      "id": "WPFWinUtilUninstallPSProfile",
+      "name": "CTT PowerShell Profile - Remove",
+      "category": "Powershell Profile Powershell 7+ Only",
+      "type": "Button",
+      "features": [],
+      "script": "",
+      "function": "Invoke-WinUtilUninstallPSProfile",
+      "description_en": ""
+    },
+    {
+      "id": "WPFWinUtilSSHServer",
+      "name": "OpenSSH Server - Enable",
+      "category": "Remote Access",
+      "type": "Button",
+      "features": [],
+      "script": "",
+      "function": "Invoke-WPFSSHServer",
+      "description_en": ""
+    }
+  ]
+}

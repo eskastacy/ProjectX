@@ -1,0 +1,277 @@
+{
+  "license": "MIT (winutil)",
+  "items": [
+    {
+      "id": "WPFAppxMicrosoft_WindowsFeedbackHub",
+      "name": "Feedback Hub",
+      "category": "Microsoft Apps",
+      "package": "Microsoft.WindowsFeedbackHub",
+      "store": "9NBLGGH4R32N",
+      "description_en": "Allows users to submit bug reports, feature suggestions, and diagnostic data directly to Microsoft."
+    },
+    {
+      "id": "WPFAppxMicrosoft_GetHelp",
+      "name": "Get Help",
+      "category": "Microsoft Apps",
+      "package": "Microsoft.GetHelp",
+      "store": "9PKDZBMV1H3T",
+      "description_en": "Provides access to automated troubleshooting guides, support documentation, and direct Microsoft customer assistance."
+    },
+    {
+      "id": "WPFAppxMicrosoft_OutlookForWindows",
+      "name": "Outlook for Windows",
+      "category": "Microsoft Apps",
+      "package": "Microsoft.OutlookForWindows",
+      "store": "9NRX63209R7B",
+      "description_en": "Provides modern email management, calendar scheduling, and contact organization features."
+    },
+    {
+      "id": "WPFAppxMSTeams",
+      "name": "Microsoft Teams",
+      "category": "Microsoft Apps",
+      "package": "MSTeams",
+      "store": "XP8BT8DW290MPQ",
+      "description_en": "Facilitates instant messaging, video conferencing, file sharing, and workspace collaboration."
+    },
+    {
+      "id": "WPFAppxClipchamp_Clipchamp",
+      "name": "Clipchamp",
+      "category": "Utilities & Productivity",
+      "package": "Clipchamp.Clipchamp",
+      "store": "9P1J8S7CCWWT",
+      "description_en": "Provides a user-friendly video editor with built-in templates, effects, and timeline editing tools."
+    },
+    {
+      "id": "WPFAppxMicrosoft_MicrosoftOfficeHub",
+      "name": "Microsoft 365",
+      "category": "Microsoft Apps",
+      "package": "Microsoft.MicrosoftOfficeHub",
+      "store": "9WZDNCRD29V9",
+      "description_en": "Serves as a centralized launcher and dashboard for accessing cloud-based Microsoft 365 apps and recent documents."
+    },
+    {
+      "id": "WPFAppxMicrosoft_ZuneMusic",
+      "name": "Media Player",
+      "category": "Utilities & Productivity",
+      "package": "Microsoft.ZuneMusic",
+      "store": "9WZDNCRFJ3PT",
+      "description_en": "Plays local audio and video files with modern playlist management and casting capabilities."
+    },
+    {
+      "id": "WPFAppxMicrosoft_BingSearch",
+      "name": "Bing Search",
+      "category": "Bing & Web Services",
+      "package": "Microsoft.BingSearch",
+      "store": "9NZBF4GT040C",
+      "description_en": "Integrates Microsoft Bing search capabilities and web services directly into the operating system."
+    },
+    {
+      "id": "WPFAppxMicrosoftCorporationII_QuickAssist",
+      "name": "Quick Assist",
+      "category": "Utilities & Productivity",
+      "package": "MicrosoftCorporationII.QuickAssist",
+      "store": "9P7BP5VNWKX5",
+      "description_en": "Enables secure remote technical support and screen sharing over an internet connection."
+    },
+    {
+      "id": "WPFAppxMicrosoft_WindowsDevHome",
+      "name": "Dev Home",
+      "category": "Developer Tools",
+      "package": "Microsoft.Windows.DevHome",
+      "store": "9N8MHTPHNGVV",
+      "description_en": "Provides a specialized dashboard for software developer environment setups, repository syncing, and hardware widgets."
+    },
+    {
+      "id": "WPFAppxMicrosoft_WindowsCrossDevice",
+      "name": "Mobile Devices",
+      "category": "Microsoft Ecosystem",
+      "package": "MicrosoftWindows.CrossDevice",
+      "store": "9NTXGKQ8P7N0",
+      "description_en": "Manages system-level background connectivity with paired mobile devices. Removing this may disable cross-device features such as phone screen mirroring, file transfer, and mobile hotspot handoff integrated into Windows Settings."
+    },
+    {
+      "id": "WPFAppxMicrosoft_Todos",
+      "name": "To Do",
+      "category": "Utilities & Productivity",
+      "package": "Microsoft.Todos",
+      "store": "9NBLGGH5R558",
+      "description_en": "Creates, tracks, and synchronizes personal tasks, smart lists, and daily reminders."
+    },
+    {
+      "id": "WPFAppxMicrosoft_PowerAutomateDesktop",
+      "name": "Power Automate",
+      "category": "Developer Tools",
+      "package": "Microsoft.PowerAutomateDesktop",
+      "store": "9NFTCH6J7FHV",
+      "description_en": "Automates repetitive workflows and desktop tasks using low-code visual scripting."
+    },
+    {
+      "id": "WPFAppxMicrosoft_YourPhone",
+      "name": "Phone Link",
+      "category": "Microsoft Ecosystem",
+      "package": "Microsoft.YourPhone",
+      "store": "9NMPJ99VJBWV",
+      "description_en": "Synchronizes text messages, phone notifications, photos, and calls from a mobile device to the desktop."
+    },
+    {
+      "id": "WPFAppxMicrosoft_MicrosoftStickyNotes",
+      "name": "Sticky Notes",
+      "category": "Utilities & Productivity",
+      "package": "Microsoft.MicrosoftStickyNotes",
+      "store": "9NBLGGH4QGHW",
+      "description_en": "Creates quick, floating text notes on the desktop that automatically sync across devices."
+    },
+    {
+      "id": "WPFAppxMicrosoft_WindowsSoundRecorder",
+      "name": "Sound Recorder",
+      "category": "Utilities & Productivity",
+      "package": "Microsoft.WindowsSoundRecorder",
+      "store": "9WZDNCRFHWKN",
+      "description_en": "Records and trims live audio inputs with simple microphone adjustment controls."
+    },
+    {
+      "id": "WPFAppxMicrosoft_WindowsAlarms",
+      "name": "Clock",
+      "category": "Utilities & Productivity",
+      "package": "Microsoft.WindowsAlarms",
+      "store": "9WZDNCRFJ3PR",
+      "description_en": "Features world clocks, alarms, countdown timers, stopwatches, and dedicated focus session tracking."
+    },
+    {
+      "id": "WPFAppxMicrosoft_Paint",
+      "name": "Paint",
+      "category": "Utilities & Productivity",
+      "package": "Microsoft.Paint",
+      "store": "9PCFS5B6T72H",
+      "description_en": "Provides built-in digital sketching, basic image editing, and pixel-level graphic manipulation tools."
+    },
+    {
+      "id": "WPFAppxMicrosoft_WindowsNotepad",
+      "name": "Notepad",
+      "category": "Utilities & Productivity",
+      "package": "Microsoft.WindowsNotepad",
+      "store": "9MSMLRH6LZF3",
+      "description_en": "Provides a lightweight text editor with multi-tab support for plain text files and code snippets."
+    },
+    {
+      "id": "WPFAppxMicrosoft_ScreenSketch",
+      "name": "Snipping Tool",
+      "category": "Utilities & Productivity",
+      "package": "Microsoft.ScreenSketch",
+      "store": "9MZ95KL8MR0L",
+      "description_en": "Captures screenshots or screen recordings with built-in markup, image cropping, and optical character recognition (OCR)."
+    },
+    {
+      "id": "WPFAppxMicrosoft_Copilot",
+      "name": "Copilot",
+      "category": "Bing & Web Services",
+      "package": "Microsoft.Copilot",
+      "store": "9NHT9RB2F4HD",
+      "description_en": "Launches the Microsoft AI companion for contextual answers, creative writing assistance, and intelligent web search."
+    },
+    {
+      "id": "WPFAppxMicrosoft_WindowsCalculator",
+      "name": "Calculator",
+      "category": "Utilities & Productivity",
+      "package": "Microsoft.WindowsCalculator",
+      "store": "9WZDNCRFHVN5",
+      "description_en": "Performs standard arithmetic, scientific operations, programming calculations, and unit conversions."
+    },
+    {
+      "id": "WPFAppxMicrosoft_WindowsCamera",
+      "name": "Camera",
+      "category": "Utilities & Productivity",
+      "package": "Microsoft.WindowsCamera",
+      "store": "9WZDNCRFJBBG",
+      "description_en": "Captures photographs and records video files via connected webcams or imaging hardware."
+    },
+    {
+      "id": "WPFAppxMicrosoft_WindowsPhotos",
+      "name": "Photos",
+      "category": "Utilities & Productivity",
+      "package": "Microsoft.Windows.Photos",
+      "store": "9WZDNCRFJBH4",
+      "description_en": "Organizes, views, and crops local images with basic color adjustment and album creation tools."
+    },
+    {
+      "id": "WPFAppxMicrosoft_BingNews",
+      "name": "News",
+      "category": "Bing & Web Services",
+      "package": "Microsoft.BingNews",
+      "store": "9WZDNCRFHVFW",
+      "description_en": "Aggregates breaking news headlines, personalized article feeds, and world current events."
+    },
+    {
+      "id": "WPFAppxMicrosoft_BingWeather",
+      "name": "Weather",
+      "category": "Bing & Web Services",
+      "package": "Microsoft.BingWeather",
+      "store": "9WZDNCRFJ3Q2",
+      "description_en": "Displays local real-time weather tracking, radar maps, and historical meteorological forecasts."
+    },
+    {
+      "id": "WPFAppxMicrosoft_GamingApp",
+      "name": "Xbox App",
+      "category": "Xbox & Gaming",
+      "package": "Microsoft.GamingApp",
+      "store": "9MV0B5HZVK9Z",
+      "description_en": "Serves as the primary gaming library manager, social community interface, and PC Game Pass dashboard."
+    },
+    {
+      "id": "WPFAppxMicrosoft_XboxGamingOverlay",
+      "name": "Xbox Game Bar",
+      "category": "Xbox & Gaming",
+      "package": "Microsoft.XboxGamingOverlay",
+      "store": "9NZKPSTSNW4P",
+      "description_en": "Provides customizable in-game status widgets, audio balancing sliders, system monitoring tools, and gameplay recording."
+    },
+    {
+      "id": "WPFAppxMicrosoft_XboxIdentityProvider",
+      "name": "Xbox Identity Provider",
+      "category": "Xbox & Gaming",
+      "package": "Microsoft.XboxIdentityProvider",
+      "store": "9WZDNCRD1HKW",
+      "description_en": "Manages Xbox network user authentication and background account validation for connected titles. Warning: removing this may break Microsoft account sign-in for non-Xbox games and apps that rely on this authentication pipeline."
+    },
+    {
+      "id": "WPFAppxMicrosoft_XboxSpeechToTextOverlay",
+      "name": "Xbox Speech To Text Overlay",
+      "category": "Xbox & Gaming",
+      "package": "Microsoft.XboxSpeechToTextOverlay",
+      "store": "",
+      "description_en": "Provides system-level live accessibility captions and voice-to-text translation for gaming chat networks."
+    },
+    {
+      "id": "WPFAppxMicrosoft_Xbox_TCUI",
+      "name": "Xbox TCUI",
+      "category": "Xbox & Gaming",
+      "package": "Microsoft.Xbox.TCUI",
+      "store": "",
+      "description_en": "Provides core account connection UI modules for single sign-on flows within game titles. Warning: removing this may break Microsoft account authentication in games and apps that do not otherwise require the Xbox app."
+    },
+    {
+      "id": "WPFAppxMicrosoft_StartExperiencesApp",
+      "name": "Start Experiences App",
+      "category": "Bing & Web Services",
+      "package": "Microsoft.StartExperiencesApp",
+      "store": "9PC1H9VN18CM",
+      "description_en": "Powers the Windows Widgets board, delivering a personalized feed of news, weather, sports, and finance content."
+    },
+    {
+      "id": "WPFAppxMicrosoft_MicrosoftSolitaireCollection",
+      "name": "Solitaire Collection",
+      "category": "Xbox & Gaming",
+      "package": "Microsoft.MicrosoftSolitaireCollection",
+      "store": "",
+      "description_en": "Bundles built-in card game modes including Klondike, Spider, FreeCell, Pyramid, and TriPeaks alongside daily challenges."
+    },
+    {
+      "id": "WPFAppxMicrosoft_ZuneVideo",
+      "name": "Movies & TV",
+      "category": "Utilities & Productivity",
+      "package": "Microsoft.ZuneVideo",
+      "store": "9WZDNCRFJ3P2",
+      "description_en": "The default video player and storefront for purchasing or renting media."
+    }
+  ]
+}

@@ -10,7 +10,13 @@ import time
 from dataclasses import dataclass
 
 from . import config
-from .actions import Action, Catalog, ram_actions_for, selection_summary
+from .actions import (
+    Action,
+    Catalog,
+    high_risk_actions,
+    ram_actions_for,
+    selection_summary,
+)
 from .system import (
     clear_screen,
     hide_cursor,
@@ -319,167 +325,80 @@ class MenuRow:
     action: Action | None = None
 
 
-def _build_rows(catalog: Catalog) -> list[MenuRow]:
+def _build_section_rows(section) -> list[MenuRow]:
     rows: list[MenuRow] = []
-    for section in catalog.sections:
-        rows.append(MenuRow(header_title=section.title, header_subtitle=section.subtitle))
-        for action in section.actions:
-            rows.append(MenuRow(action=action))
+    last_category = ""
+    for action in section.actions:
+        category = action.category or ""
+        if category and category != last_category:
+            if category.upper() != section.title.upper():
+                rows.append(MenuRow(header_title=category))
+            last_category = category
+        elif not category:
+            last_category = ""
+        rows.append(MenuRow(action=action))
     return rows
 
 
-def _section_stats(rows: list[MenuRow], checked: set[str]) -> dict[str, tuple[int, int]]:
-    stats: dict[str, tuple[int, int]] = {}
-    current = ""
+def _filter_rows(rows: list[MenuRow], query: str) -> list[MenuRow]:
+    if not query:
+        return rows
+    result: list[MenuRow] = []
+    pending_header: MenuRow | None = None
+    header_added = False
     for row in rows:
         if row.header_title:
-            current = row.header_title
-            stats[current] = (0, 0)
-        elif row.action and row.action.enabled:
-            selected, total = stats[current]
-            stats[current] = (selected + (1 if row.action.key in checked else 0), total + 1)
+            pending_header = row
+            header_added = False
+            continue
+        if row.action and query in row.action.search:
+            if pending_header and not header_added:
+                result.append(pending_header)
+                header_added = True
+            result.append(row)
+    return result
+
+
+def _section_counts(catalog: Catalog, checked: set[str]) -> dict[str, tuple[int, int]]:
+    stats: dict[str, tuple[int, int]] = {}
+    for section in catalog.sections:
+        total = sum(1 for action in section.actions if action.enabled)
+        selected = sum(
+            1 for action in section.actions if action.enabled and action.key in checked
+        )
+        stats[section.key] = (selected, total)
     return stats
 
 
-def _summary_for(action: Action) -> str:
-    return action.description
+def _selected_count(catalog: Catalog, checked: set[str]) -> int:
+    return sum(
+        1
+        for section in catalog.sections
+        for action in section.actions
+        if action.enabled and action.key in checked
+    )
 
 
-def select_actions(catalog: Catalog, admin: bool, ram_gb: float) -> list[Action] | None:
-    """Menu checkbox. Mengembalikan aksi terpilih atau None bila keluar."""
-    rows = _build_rows(catalog)
-    selectable = [index for index, row in enumerate(rows) if row.action and row.action.enabled]
-    if not selectable:
-        return []
+def _first_selectable(rows: list[MenuRow]) -> int:
+    for index, row in enumerate(rows):
+        if row.action and row.action.enabled:
+            return index
+    return 0
 
-    checked: set[str] = set()
-    cursor = selectable[0]
-    top = 0
-    message = ""
 
-    hide_cursor()
-    try:
-        while True:
-            width, height = terminal_size()
-            width = min(width, 104)
-            available = max(4, height - 12)
-            if cursor < top:
-                top = cursor
-            elif cursor >= top + available:
-                top = cursor - available + 1
-            top = max(0, min(top, max(0, len(rows) - available)))
-
-            stats = _section_stats(rows, checked)
-            lines: list[str] = []
-            lines.append("")
-            lines.append("  " + brand_line("ADMIN" if admin else "BUKAN ADMIN"))
-            lines.append("  " + dim("─" * (width - 4)))
-            lines.append("")
-
-            visible = rows[top : top + available]
-            for offset, row in enumerate(visible):
-                index = top + offset
-                if row.header_title:
-                    selected, total = stats.get(row.header_title, (0, 0))
-                    left = f"  ── {row.header_title} "
-                    subtitle = f" {row.header_subtitle} "
-                    right = f" {selected}/{total} "
-                    fill = max(0, width - 5 - len(left) - len(subtitle) - len(right))
-                    lines.append(
-                        "  "
-                        + paint("── " + row.header_title + " ", PALETTE.accent, bold=True)
-                        + dim(subtitle)
-                        + dim("─" * fill)
-                        + dim(right)
-                    )
-                    continue
-
-                action = row.action
-                if action is None:
-                    continue
-                is_cursor = index == cursor
-                marker = "▸" if is_cursor else " "
-                if not action.enabled:
-                    badge = paint("[!]", PALETTE.error)
-                    text = dim(f"{action.label}  (tidak dapat dipakai)")
-                    lines.append(f"  {marker} {badge} {text}")
-                    continue
-
-                box = paint("[x]", PALETTE.ok, bold=True) if action.key in checked else dim("[ ]")
-                label = paint(action.label, PALETTE.text, bold=is_cursor) if is_cursor else action.label
-                prefix = paint("▸", PALETTE.accent, bold=True) if is_cursor else " "
-                lines.append(f"  {prefix} {box} {label}")
-
-            if len(rows) > available:
-                page = f"{top + 1}-{min(len(rows), top + available)}/{len(rows)}"
-                lines.append("  " + dim(f"baris {page}  ·  scroll mengikuti kursor"))
-
-            current = rows[cursor].action if 0 <= cursor < len(rows) else None
-            description = _summary_for(current) if current else ""
-            lines.append("")
-            if description:
-                wrapped = textwrap.wrap(description, width=max(30, width - 8))[:2]
-                for chunk in wrapped:
-                    lines.append("  " + dim("↳ " + chunk))
-                if len(wrapped) < 2:
-                    lines.append("")
-            else:
-                lines.append("")
-
-            lines.append("  " + dim("─" * (width - 4)))
-            count = len(checked)
-            status = paint(f"{count} item dicentang", PALETTE.ok if count else PALETTE.muted)
-            hint = "↑↓ navigasi   SPASI centang   ENTER ringkasan   Q keluar"
-            lines.append("  " + hint)
-            if message:
-                lines.append("  " + paint(message, PALETTE.warn))
-            else:
-                lines.append("  " + status + dim("  ·  tidak ada yang dijalankan tanpa centang"))
-
-            clear_screen()
-            sys.stdout.write("\n".join(lines) + "\n")
-            sys.stdout.flush()
-            message = ""
-
-            key = msvcrt.getwch()
-            if key in ("\x00", "\xe0"):
-                key = msvcrt.getwch()
-                if key == "H":
-                    cursor = _move(rows, cursor, -1)
-                elif key == "P":
-                    cursor = _move(rows, cursor, 1)
-                continue
-            if key == " ":
-                action = rows[cursor].action
-                if action and action.enabled:
-                    if action.key in checked:
-                        checked.remove(action.key)
-                    else:
-                        checked.add(action.key)
-                continue
-            if key in ("\r", "\n"):
-                if not checked:
-                    message = "Pilih minimal satu item dengan SPASI."
-                    continue
-                return [
-                    rows[index].action
-                    for index in range(len(rows))
-                    if rows[index].action and rows[index].action.key in checked
-                ]
-            if key.lower() == "q":
-                if checked:
-                    show_cursor()
-                    clear_screen()
-                    answer = input("  Keluar tanpa menerapkan perubahan? [y/N] ").strip().lower()
-                    if answer not in ("y", "ya"):
-                        hide_cursor()
-                        continue
-                return None
-    finally:
-        show_cursor()
+def _ensure_selectable(rows: list[MenuRow], cursor: int) -> int:
+    if not rows:
+        return 0
+    if 0 <= cursor < len(rows):
+        row = rows[cursor]
+        if row.action and row.action.enabled:
+            return cursor
+    return _first_selectable(rows)
 
 
 def _move(rows: list[MenuRow], cursor: int, direction: int) -> int:
+    if not rows:
+        return 0
     index = cursor
     for _ in range(len(rows)):
         index = (index + direction) % len(rows)
@@ -487,6 +406,364 @@ def _move(rows: list[MenuRow], cursor: int, direction: int) -> int:
         if row.action and row.action.enabled:
             return index
     return cursor
+
+
+def _read_key() -> str:
+    key = msvcrt.getwch()
+    if key in ("\x00", "\xe0"):
+        code = msvcrt.getwch()
+        return {
+            "H": "UP",
+            "P": "DOWN",
+            "K": "LEFT",
+            "M": "RIGHT",
+            "G": "HOME",
+            "O": "END",
+            "I": "PGUP",
+            "Q": "PGDOWN",
+            "S": "DELETE",
+        }.get(code, "")
+    if key in ("\r", "\n"):
+        return "ENTER"
+    if key == " ":
+        return "SPACE"
+    if key == "\x1b":
+        return "ESC"
+    if key in ("\x08", "\x7f"):
+        return "BACKSPACE"
+    if key.startswith("CHAR:"):
+        return "CHAR:" + key[5:].lower()
+    return "CHAR:" + key
+
+
+def _quit_confirm(checked: set[str]) -> bool:
+    if not checked:
+        return True
+    show_cursor()
+    clear_screen()
+    try:
+        answer = input("  Keluar tanpa menjalankan pilihan? [y/N] ").strip().lower()
+    except (EOFError, KeyboardInterrupt):
+        answer = "n"
+    finally:
+        hide_cursor()
+        print()
+    return answer in ("y", "ya")
+
+
+def _ask_search(current: str) -> str:
+    show_cursor()
+    clear_screen()
+    try:
+        hint = f" (sekarang: {current})" if current else ""
+        answer = input(f"  Cari item{hint}\n  Kata kunci (kosong = tampilkan semua): ").strip()
+    except (EOFError, KeyboardInterrupt):
+        answer = current
+    finally:
+        hide_cursor()
+    return answer
+
+
+def _render_main(
+    catalog: Catalog,
+    checked: set[str],
+    cursor: int,
+    top: int,
+    admin: bool,
+    ram_gb: float,
+    message: str,
+) -> None:
+    width, height = terminal_size()
+    width = min(width, 104)
+    rows = catalog.sections
+    available = max(4, height - 12)
+    # Jendela daftar kategori mengikuti kursor; top dari pemanggil hanya
+    # menjadi titik awal, bukan state yang harus diperbarui di luar.
+    top = 0
+    if cursor >= available:
+        top = cursor - available + 1
+    top = max(0, min(top, max(0, len(rows) - available)))
+    stats = _section_counts(catalog, checked)
+
+    lines = [""]
+    lines.append("  " + brand_line(f"{'ADMIN' if admin else 'BUKAN ADMIN'} · RAM {ram_gb:.1f} GB"))
+    lines.append("  " + dim("─" * (width - 4)))
+    lines.append("")
+    lines.append("  " + paint("PILIH KATEGORI", PALETTE.accent, bold=True))
+    lines.append("  " + dim("Centang item di dalam kategori; pilihan tetap tersimpan saat berpindah."))
+    lines.append("")
+
+    visible = rows[top : top + available]
+    for offset, section in enumerate(visible):
+        index = top + offset
+        selected, total = stats.get(section.key, (0, 0))
+        is_cursor = index == cursor
+        prefix = paint("▸", PALETTE.accent, bold=True) if is_cursor else " "
+        box = paint("[x]", PALETTE.ok, bold=True) if selected else dim("[ ]")
+        title = paint(section.title, PALETTE.text, bold=is_cursor)
+        count = paint(f"{selected:>3}/{total:<3}", PALETTE.ok if selected else PALETTE.muted)
+        lines.append(f"  {prefix} {box} {title}  {count}  {dim(section.subtitle)}")
+
+    if len(rows) > available:
+        page = f"{top + 1}-{min(len(rows), top + available)}/{len(rows)}"
+        lines.append("  " + dim(f"kategori {page}"))
+    lines.append("")
+    lines.append("  " + dim("─" * (width - 4)))
+    total_selected = _selected_count(catalog, checked)
+    status = paint(f"{total_selected} item dicentang", PALETTE.ok if total_selected else PALETTE.muted)
+    lines.append("  " + status + dim("  ·  tidak ada yang dijalankan tanpa centang"))
+    lines.append("  " + "↑↓ kategori   ENTER buka   R ringkasan & jalankan   Q keluar")
+    if message:
+        lines.append("  " + paint(message, PALETTE.warn))
+
+    clear_screen()
+    sys.stdout.write("\n".join(lines) + "\n")
+    sys.stdout.flush()
+
+
+def _render_section(
+    catalog: Catalog,
+    section,
+    rows: list[MenuRow],
+    checked: set[str],
+    cursor: int,
+    top: int,
+    admin: bool,
+    ram_gb: float,
+    filter_text: str,
+    message: str,
+) -> None:
+    width, height = terminal_size()
+    width = min(width, 104)
+    available = max(4, height - 14)
+    if cursor < top:
+        top = cursor
+    elif cursor >= top + available:
+        top = cursor - available + 1
+    top = max(0, min(top, max(0, len(rows) - available)))
+
+    stats = _section_counts(catalog, checked)
+    selected, total = stats.get(section.key, (0, 0))
+    lines = [""]
+    lines.append(
+        "  "
+        + brand_line(f"{selected}/{total} · total {_selected_count(catalog, checked)} dipilih")
+    )
+    lines.append("  " + dim("─" * (width - 4)))
+    lines.append(
+        "  "
+        + paint(section.title, PALETTE.accent, bold=True)
+        + dim("  ·  " + section.subtitle)
+    )
+    if filter_text:
+        result_count = sum(1 for row in rows if row.action)
+        lines.append(
+            "  "
+            + paint("CARI", PALETTE.warn, bold=True)
+            + f": {filter_text!r}  "
+            + dim(f"({result_count} hasil · ESC kembali · / untuk mengganti filter)")
+        )
+    lines.append("")
+
+    visible = rows[top : top + available]
+    for offset, row in enumerate(visible):
+        index = top + offset
+        if row.header_title:
+            lines.append("  " + paint("── " + row.header_title + " ", PALETTE.accent))
+            continue
+        action = row.action
+        if action is None:
+            continue
+        is_cursor = index == cursor
+        prefix = paint("▸", PALETTE.accent, bold=True) if is_cursor else " "
+        if not action.enabled:
+            lines.append(f"  {prefix} {paint('[!]', PALETTE.error)} {dim(action.label + '  (tidak dapat dipakai)')}")
+            continue
+        box = paint("[x]", PALETTE.ok, bold=True) if action.key in checked else dim("[ ]")
+        if action.risk == "high":
+            badge = paint("[RISIKO]", PALETTE.error, bold=True)
+            label = paint(action.label, PALETTE.warn, bold=is_cursor)
+        else:
+            badge = ""
+            label = paint(action.label, PALETTE.text, bold=is_cursor) if is_cursor else action.label
+        extra = f" {badge}" if badge else ""
+        lines.append(f"  {prefix} {box}{extra} {label}")
+
+    if len(rows) > available:
+        page = f"{top + 1}-{min(len(rows), top + available)}/{len(rows)}"
+        lines.append("  " + dim(f"baris {page}  ·  scroll mengikuti kursor"))
+    if not rows:
+        lines.append("  " + paint("Tidak ada item yang cocok.", PALETTE.warn))
+
+    current = rows[cursor].action if 0 <= cursor < len(rows) else None
+    description = current.description if current else ""
+    lines.append("")
+    wrapped: list[str] = []
+    if description:
+        wrapped = textwrap.wrap(description, width=max(30, width - 8))[:3]
+        for chunk in wrapped:
+            lines.append("  " + dim("↳ " + chunk))
+    while len(wrapped) < 3:
+        lines.append("")
+        wrapped.append("")
+
+    lines.append("  " + dim("─" * (width - 4)))
+    selected_here = sum(
+        1 for row in rows if row.action and row.action.enabled and row.action.key in checked
+    )
+    status = paint(f"{selected_here} di bagian ini", PALETTE.ok if selected_here else PALETTE.muted)
+    lines.append("  " + status + dim(f"  ·  total {_selected_count(catalog, checked)} item"))
+    lines.append(
+        "  "
+        + "↑↓ navigasi   SPASI centang   A centang semua   C kosongkan   / cari"
+    )
+    lines.append(
+        "  "
+        + "ESC kembali   [ dan ] pindah kategori   ENTER ringkasan   Q keluar"
+    )
+    if message:
+        lines.append("  " + paint(message, PALETTE.warn))
+
+    clear_screen()
+    sys.stdout.write("\n".join(lines) + "\n")
+    sys.stdout.flush()
+
+
+def select_actions(catalog: Catalog, admin: bool, ram_gb: float) -> list[Action] | None:
+    """Menu dua tingkat. Mengembalikan aksi terpilih atau None bila keluar."""
+    if not any(action.enabled for section in catalog.sections for action in section.actions):
+        return []
+
+    checked: set[str] = set()
+    mode = "main"
+    section_index = 0
+    cursor = 0
+    top = 0
+    filter_text = ""
+    message = ""
+
+    hide_cursor()
+    try:
+        while True:
+            if mode == "main":
+                _render_main(
+                    catalog, checked, section_index, 0, admin, ram_gb, message
+                )
+                message = ""
+                key = _read_key()
+                if key == "UP":
+                    section_index = (section_index - 1) % len(catalog.sections)
+                elif key == "DOWN":
+                    section_index = (section_index + 1) % len(catalog.sections)
+                elif key in ("ENTER", "SPACE", "RIGHT"):
+                    mode = "section"
+                    cursor = _first_selectable(
+                        _build_section_rows(catalog.sections[section_index])
+                    )
+                    top = 0
+                    filter_text = ""
+                    message = "SPASI untuk mencentang item."
+                elif key == "CHAR:r":
+                    if not checked:
+                        message = "Pilih minimal satu item terlebih dahulu."
+                        continue
+                    return [
+                        action
+                        for section in catalog.sections
+                        for action in section.actions
+                        if action.enabled and action.key in checked
+                    ]
+                elif key == "CHAR:q":
+                    if _quit_confirm(checked):
+                        return None
+                continue
+
+            section = catalog.sections[section_index]
+            base_rows = _build_section_rows(section)
+            rows = _filter_rows(base_rows, filter_text.lower())
+            if not rows and filter_text:
+                # Biarkan pengguna melihat pesan lalu menghapus filter.
+                rows = []
+            cursor = _ensure_selectable(rows, min(cursor, max(0, len(rows) - 1)) if rows else 0)
+            _render_section(
+                catalog,
+                section,
+                rows,
+                checked,
+                cursor,
+                top,
+                admin,
+                ram_gb,
+                filter_text,
+                message,
+            )
+            message = ""
+            key = _read_key()
+
+            if key == "UP":
+                cursor = _move(rows, cursor, -1)
+            elif key == "DOWN":
+                cursor = _move(rows, cursor, 1)
+            elif key == "HOME":
+                cursor = _first_selectable(rows)
+            elif key == "END":
+                cursor = _move(rows, len(rows) - 1, -1)
+            elif key == "PGUP":
+                cursor = _move(rows, max(0, cursor - 10), -1)
+            elif key == "PGDOWN":
+                cursor = _move(rows, min(len(rows) - 1, cursor + 10), 1)
+            elif key in ("ESC", "LEFT"):
+                mode = "main"
+                filter_text = ""
+                message = ""
+            elif key in ("CHAR:[", "CHAR:]"):
+                section_index = (
+                    section_index + (-1 if key == "CHAR:[" else 1)
+                ) % len(catalog.sections)
+                cursor = _first_selectable(
+                    _build_section_rows(catalog.sections[section_index])
+                )
+                top = 0
+                filter_text = ""
+                message = ""
+            elif key == "SPACE":
+                action = rows[cursor].action if 0 <= cursor < len(rows) else None
+                if action and action.enabled:
+                    if action.key in checked:
+                        checked.remove(action.key)
+                    else:
+                        checked.add(action.key)
+            elif key == "CHAR:a":
+                targets = [row.action for row in rows if row.action and row.action.enabled]
+                for action in targets:
+                    checked.add(action.key)
+                message = f"{len(targets)} item di bagian ini dicentang."
+            elif key == "CHAR:c":
+                targets = [row.action for row in rows if row.action and row.action.enabled]
+                for action in targets:
+                    checked.discard(action.key)
+                message = f"{len(targets)} item di bagian ini dikosongkan."
+            elif key == "CHAR:/":
+                filter_text = _ask_search(filter_text)
+                filtered = _filter_rows(base_rows, filter_text.lower())
+                cursor = _ensure_selectable(filtered, 0)
+                top = 0
+                message = "Filter diterapkan." if filter_text else "Filter dihapus."
+            elif key in ("ENTER", "CHAR:r"):
+                if not checked:
+                    message = "Pilih minimal satu item dengan SPASI."
+                    continue
+                return [
+                    action
+                    for section_item in catalog.sections
+                    for action in section_item.actions
+                    if action.enabled and action.key in checked
+                ]
+            elif key == "CHAR:q":
+                if _quit_confirm(checked):
+                    return None
+    finally:
+        show_cursor()
 
 
 def choose_ram(catalog: Catalog) -> list[Action]:
@@ -606,6 +883,23 @@ def show_summary(
         print()
 
     print("  " + dim("─" * (width - 4)))
+    risky = high_risk_actions(plan)
+    if risky:
+        print(
+            "  "
+            + paint(f"PERHATIAN: {len(risky)} tindakan berisiko tinggi", PALETTE.error, bold=True)
+        )
+        for action in risky[:8]:
+            print("   " + paint("•", PALETTE.error) + " " + action.label)
+        if len(risky) > 8:
+            print("   " + dim(f"… dan {len(risky) - 8} lainnya."))
+        print()
+    if len(plan) > 40:
+        print(
+            "  "
+            + paint("Rencana besar", PALETTE.warn)
+            + f": {len(plan)} item. Proses bisa memakan waktu lama; jangan tutup jendela."
+        )
     if any(action.section == "ram" for action in plan):
         print(
             "  "

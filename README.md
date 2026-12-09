@@ -1,6 +1,16 @@
 # ProjectX
 
-Console tweak Windows berbasis Python untuk PowerShell. Semua tweak dan utilitas dipilih lewat menu checkbox; tidak ada item yang dijalankan tanpa dicentang. Perubahan registry selalu didahului backup per-kunci.
+Konsol kontrol Windows berbasis Python untuk PowerShell. Semua tindakan dipilih
+lewat menu checkbox dua tingkat: centang dulu sebanyak yang diinginkan, lalu
+jalankan bersama. Tidak ada item yang dieksekusi tanpa dicentang dan tanpa
+konfirmasi `YA`. Nilai registry yang ditulis langsung oleh ProjectX selalu
+didahului backup per-kunci; tweak berbasis skrip tertentu dapat menulis nilai di
+luar daftar kunci tersebut (lihat **Backup dan restore**).
+
+Versi ini menggabungkan katalog tweak, aplikasi, fitur, perbaikan, AppX, panel,
+preset, DNS, dan utilitas yang diturunkan dari konfigurasi publik winutil. UI
+ProjectX tidak menampilkan branding pihak ketiga; notice lisensi tetap disertakan
+sesuai kewajiban MIT (lihat **Lisensi dan atribusi**).
 
 ## Instal satu perintah
 
@@ -10,88 +20,44 @@ Buka **PowerShell sebagai Administrator**, lalu:
 irm https://github.com/eskastacy/ProjectX/releases/latest/download/ProjectX-Setup.ps1 | iex
 ```
 
-Installer mengekstrak aplikasi ke `%LOCALAPPDATA%\ProjectX\app`, memakai Python 64-bit yang ada, atau mengunduh Python 3.13.1 portabel dengan verifikasi SHA256, lalu langsung menjalankan ProjectX. Semua bahan `.reg` sudah tertanam di installer; tidak ada yang perlu diunduh manual.
+Installer mengekstrak aplikasi ke `%LOCALAPPDATA%\ProjectX\app`, memakai Python
+64-bit yang sudah ada, atau mengunduh Python 3.13.1 portabel dengan verifikasi
+SHA256, lalu langsung menjalankan ProjectX. Seluruh katalog dan bahan `.reg`
+sudah tertanam di installer; tidak ada folder bahan yang perlu diunduh manual.
 
-## Struktur file
+## Sorotan versi 2.0
 
-```text
-ProjectX/
-├─ projectx.py                  # titik masuk, alur utama, cek Administrator
-├─ pasang_projectx.ps1          # pemasang portabel: Python + paket + jalankan
-├─ jalankan_projectx.ps1        # launcher cepat untuk Python yang sudah ada
-├─ build_package.ps1            # membuat dist/ProjectX.zip
-├─ projectx/
-│  ├─ __init__.py
-│  ├─ config.py                 # path bahan, folder data, timeout
-│  ├─ system.py                 # admin/UAC, RAM, terminal, eksekusi perintah
-│  ├─ registry.py               # baca .reg, backup per-kunci, reg import, winreg
-│  ├─ winutil.py                # 15 port winutil + 1 tweak ProjectX
-│  ├─ actions.py                # katalog, pemindaian folder, perluasan rencana
-│  ├─ ui.py                     # banner, animasi ASCII, menu checkbox, ringkasan
-│  └─ runner.py                 # backup + eksekusi + log
-├─ assets/
-│  ├─ registry/                 # 6 file .reg custom, sudah dibundel
-│  └─ ram/                      # 8 file RAM (7 kapasitas + reset)
-├─ dist/                        # hasil build: ProjectX.zip + ProjectX-Setup.ps1
-├─ requirements.txt
-├─ README.md
-├─ backups/                     # dibuat otomatis
-└─ logs/                        # dibuat otomatis
-```
+- **406 item katalog** dalam 13 kategori, dengan pencarian, centang semua,
+  kosongkan, dan pilihan yang tetap tersimpan saat berpindah kategori.
+- **239 aplikasi winget** dalam 10 kategori.
+- **69 tweak upstream** dipetakan ke menu tweak/preferensi/rencana daya,
+  termasuk registry, service, skrip pendukung, dan opsi kombinasi (MPO).
+- **34 paket AppX** untuk dihapus, plus preset AppX default.
+- **Fitur Windows**: .NET, Hyper-V, media lama, WSL, NFS, Windows Sandbox,
+  backup registry harian, dan menu F8.
+- **Perbaikan & update**: reset Windows Update, reset jaringan, DISM/SFC,
+  repair winget, sinkronisasi NTP, Autologon, dan tiga kebijakan update.
+- **Panel Windows klasik** dan **Windows Features** untuk akses fitur manual.
+- **DNS** 8 penyedia + DHCP, DoH bila didukung.
+- **Utilitas**: O&O ShutUp10++, profil PowerShell, OpenSSH Server, flush DNS,
+  pindai disk, restart Explorer.
+- **Preset cepat**: Minimal, Standar, Lanjutan, AppX Default.
 
 ## Kebutuhan
 
 - Windows 10/11 64-bit.
-- Python 3.10 atau lebih baru, versi 64-bit. Diuji dengan Python 3.13.1. Jika tidak ada, `pasang_projectx.ps1` mengunduh runtime portabel secara otomatis.
+- Python 3.10 atau lebih baru, 64-bit. Diuji dengan Python 3.13.
+  `pasang_projectx.ps1` dapat mengunduh runtime portabel bila Python belum ada.
 - PowerShell 5.1 atau PowerShell 7.
-- Sesi Administrator (UAC).
-- `winget` hanya untuk bagian **INSTAL APLIKASI**.
+- Sesi Administrator (UAC) untuk tweak HKLM, service, fitur, dan AppX.
+- Internet untuk instalasi aplikasi winget, O&O ShutUp10++, Autologon,
+  OpenSSH, dan daftar host Adobe.
 
-Tidak ada dependensi `pip`. Seluruh kode memakai standard library Python.
+Tidak ada dependensi `pip`. Seluruh kode Python memakai standard library.
 
-## Menjalankan dari PowerShell
-
-### Cara termudah — satu perintah
-
-Dari folder ProjectX:
-
-```powershell
-powershell -ExecutionPolicy Bypass -File .\pasang_projectx.ps1
-```
-
-Skrip ini:
-
-- memakai bahan `.reg` yang sudah dibundel di `assets/`;
-- memakai Python 64-bit yang sudah terpasang, atau mengunduh Python 3.13.1 portabel (±11 MB) dan memverifikasi SHA256;
-- memasang aplikasi ke `%LOCALAPPDATA%\ProjectX\app`;
-- menyimpan backup/log di `%LOCALAPPDATA%\ProjectX\data`;
-- langsung menjalankan ProjectX.
-
-Jika ProjectX sudah di-host, pengguna lain cukup menjalankan satu baris:
-
-```powershell
-irm https://<host>/ProjectX-Setup.ps1 | iex
-```
-
-`ProjectX-Setup.ps1` adalah installer satu file yang sudah berisi seluruh aplikasi dan bahan `.reg`. Tidak ada folder `Downloads\aa` atau `RAM Optimization` yang perlu diunduh manual. Detail hosting ada di bagian **Distribusi**.
-
-### Menjalankan langsung dari source
+## Menjalankan langsung dari source
 
 Buka PowerShell sebagai Administrator:
-
-`Win + X` → **Terminal (Admin)** atau **Windows PowerShell (Admin)**.
-
-Verifikasi sesi:
-
-```powershell
-([Security.Principal.WindowsPrincipal] [Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole(
-    [Security.Principal.WindowsBuiltInRole]::Administrator
-)
-```
-
-Hasil `True` berarti sudah Administrator. Jika masih `False`, tutup PowerShell dan buka ulang lewat menu Admin.
-
-Masuk ke folder proyek dan jalankan:
 
 ```powershell
 git clone https://github.com/eskastacy/ProjectX.git
@@ -103,313 +69,314 @@ Alternatif:
 
 ```powershell
 py -3 projectx.py
-```
-
-Atau memakai launcher yang juga mengecek Python dan meminta UAC:
-
-```powershell
 powershell -ExecutionPolicy Bypass -File .\jalankan_projectx.ps1
+powershell -ExecutionPolicy Bypass -File .\pasang_projectx.ps1
 ```
 
-### Jika Python tidak tersedia
-
-Gejala: `python : The term 'python' is not recognized`, atau `python` membuka Microsoft Store.
+Pemeriksaan katalog tanpa membuka menu (tidak butuh Administrator):
 
 ```powershell
-winget install -e --id Python.Python.3.13
+python projectx.py --check
+python projectx.py --check --list
 ```
 
-Setelah instalasi, tutup dan buka kembali PowerShell, lalu cek:
+`--check` menampilkan jumlah item per bagian, jenis aksi, item berisiko tinggi,
+kunci ganda, peringatan katalog, dan keberadaan notice lisensi.
+
+## Kontrol menu
+
+### Menu kategori
+
+| Tombol | Fungsi |
+|---|---|
+| `↑` / `↓` | Pindah kategori |
+| `ENTER` / `SPASI` / `→` | Buka kategori |
+| `R` | Ringkasan dan jalankan semua pilihan |
+| `Q` | Keluar (konfirmasi bila ada pilihan) |
+
+### Daftar item
+
+| Tombol | Fungsi |
+|---|---|
+| `↑` / `↓` | Pindah item |
+| `HOME` / `END` | Ke item pertama / terakhir |
+| `PGUP` / `PGDN` | Lompat 10 item |
+| `SPASI` | Centang / hapus centang |
+| `A` | Centang semua item yang terlihat (termasuk hasil pencarian) |
+| `C` | Kosongkan item yang terlihat |
+| `/` | Cari berdasarkan nama, deskripsi, kategori, ID, atau ID winget |
+| `[` / `]` | Pindah kategori tanpa kembali ke menu utama |
+| `ESC` / `←` | Kembali ke menu kategori; pilihan tetap disimpan |
+| `ENTER` / `R` | Ringkasan dan jalankan |
+| `Q` | Keluar (konfirmasi bila ada pilihan) |
+
+Pilihan tidak pernah dijalankan otomatis. Setelah ringkasan, ketik `YA` untuk
+eksekusi. Selain `YA` berarti batal.
+
+## Bagian katalog
+
+| Bagian | Jumlah | Isi |
+|---|---:|---|
+| Preset Cepat | 4 | Minimal, Standar, Lanjutan, AppX Default |
+| Tweak Penting | 18 | privasi, telemetri, hibernasi, layanan, Explorer |
+| Tweak Lanjutan | 23 | tweak agresif, termasuk penghapusan Edge/OneDrive/AI |
+| Preferensi Tampilan | 29 | tema, taskbar, Explorer, mouse, sleep, MPO |
+| Rencana Daya | 2 | pasang / hapus Ultimate Performance |
+| Instal Aplikasi | 239 | winget, 10 kategori |
+| Fitur Windows | 9 | komponen opsional dan backup registry |
+| Perbaikan & Update | 9 | reset komponen, jaringan, update, NTP, Autologon |
+| Panel Windows | 14 | panel klasik `.cpl` / `.msc` |
+| Aplikasi Bawaan | 34 | paket AppX Microsoft |
+| Utilitas Sistem | 17 | DNS, profil PowerShell, SSH, OOSU, disk, Explorer |
+| Registry Custom | 6 | file `.reg` bawaan |
+| RAM Optimization | 2 | tweak kapasitas + reset, dipilih manual |
+
+Total 406 item. Beberapa aksi membuka dialog Windows atau mengunduh alat pihak
+ketiga; aksi tersebut tetap dicentang dan dikonfirmasi seperti aksi lain.
+
+### Aplikasi winget
+
+239 aplikasi, dikelompokkan menjadi:
+
+| Kategori | Jumlah |
+|---|---:|
+| Utilitas | 53 |
+| Pengembangan | 43 |
+| Alat Profesional | 24 |
+| Multimedia | 21 |
+| Alat Microsoft | 19 |
+| Komunikasi | 18 |
+| Dokumen | 17 |
+| Permainan | 17 |
+| Peramban | 15 |
+| Server Mandiri | 12 |
+
+Instalasi memakai:
+
+```text
+winget install --id <ID> --exact --silent --accept-package-agreements
+             --accept-source-agreements --disable-interactivity
+```
+
+Jika `winget` tidak ada, langkah itu dilaporkan gagal dan langkah lain tetap
+berjalan. Sebagian installer pihak ketiga mungkin mengabaikan mode silent atau
+meminta restart.
+
+### Fitur Windows
+
+- .NET Framework 3.5/4 Advanced Services
+- Hyper-V
+- Windows Media Player, DirectPlay, Legacy Components
+- WSL + Virtual Machine Platform
+- NFS Client
+- Windows Sandbox
+- Backup registry harian lewat scheduled task
+- Menu pemulihan F8: aktif / standar
+
+Untuk fitur opsional lain, gunakan **Utilitas → Buka Windows Features** yang
+membuka dialog `optionalfeatures.exe`. Ini menggantikan submenu fitur dinamis
+upstream tanpa membundel daftar fitur setiap build Windows.
+
+### Perbaikan & update
+
+- Reset Windows Update (layanan, cache, DLL, kebijakan).
+- Reset jaringan (Winsock + TCP/IP).
+- DISM `RestoreHealth` lalu `sfc /scannow`.
+- Repair winget / App Installer.
+- Sinkronisasi waktu ke `pool.ntp.org`.
+- Autologon Sysinternals.
+- Kebijakan update: rekomendasi keamanan, kembalikan default, nonaktifkan.
+
+**Nonaktifkan update** adalah tindakan berisiko tinggi: sistem tidak menerima
+perbaikan keamanan sampai kebijakan default dipulihkan.
+
+### AppX dan preset
+
+34 paket AppX dapat dihapus untuk semua pengguna dan dari image Windows.
+Aplikasi dapat dipasang lagi dari Microsoft Store. Preset **AppX Default**
+memilih 18 paket yang paling umum tidak dipakai.
+
+### Registry custom dan RAM
+
+Registry custom memindai `assets/registry/*.reg` saat program dijalankan. File
+tidak valid ditandai `[!]` dan tidak bisa dicentang.
+
+RAM Optimization memindai `assets/ram/*.reg` dan membaca kapasitas dari nama
+file. File yang tersedia: **8, 16, 20, 24, 32, 48, 64 GB**, plus
+`Reset to Default.reg`. ProjectX tidak pernah memilih file RAM otomatis:
+kapasitas harus dipilih manual, dan salah kapasitas dapat membuat sistem tidak
+stabil.
+
+## Alur eksekusi
+
+1. Animasi loading tampil sebentar; katalog dibaca dari `assets/catalog`.
+2. Pilih kategori, centang item, ulangi untuk kategori lain.
+3. Tekan `R` atau `ENTER` untuk ringkasan.
+4. Jika aksi RAM dicentang, pilih kapasitas secara manual lebih dulu.
+5. Ringkasan menampilkan aksi, item berisiko tinggi, jumlah kunci backup, dan
+   kebutuhan restart Explorer/Windows.
+6. Ketik `YA`. Selain `YA` tidak ada perubahan.
+7. Backup registry dibuat. Jika backup kunci yang sudah ada gagal, eksekusi
+   dihentikan sebelum perubahan pertama.
+8. Aksi dijalankan berurutan. Kegagalan satu aksi tidak menghentikan aksi lain;
+   semuanya dicatat di log.
+9. Explorer di-restart satu kali bila ada aksi yang memintanya dan berhasil.
+
+## Backup dan restore
+
+Backup langsung dibuat untuk kunci registry yang disentuh oleh:
+
+- aksi tweak/preferensi (registry dan service),
+- aksi update/fix yang mencantumkan kunci kebijakan,
+- fitur NFS dan backup registry,
+- file `.reg` custom.
+
+Lokasi:
+
+```text
+<folder ProjectX>\backups\YYYYMMDD_HHMMSS\
+%LOCALAPPDATA%\ProjectX\data\backups\YYYYMMDD_HHMMSS\   # hasil installer
+```
+
+Setiap kunci yang ada diekspor dengan `reg export`; `manifest.json` mencatat
+kunci yang diekspor, kunci yang belum ada, dan kegagalan. Restore satu file:
 
 ```powershell
-python --version
-py --version
+reg import "<backup>\001_HKEY_LOCAL_MACHINE_....reg"
 ```
 
-Jika `python` masih membuka Microsoft Store, matikan alias:
+Restore semua file di satu folder backup:
 
-**Settings → Apps → Advanced app settings → App execution aliases** → matikan `python.exe` dan `python3.exe`.
+```powershell
+Get-ChildItem "<backup>\*.reg" | ForEach-Object { reg import $_.FullName }
+```
 
-Tanpa `winget`, unduh installer dari <https://www.python.org/downloads/windows/> dan centang **Add python.exe to PATH**.
+Aksi yang dijalankan lewat skrip sistem (fitur Windows, reset jaringan, reset
+update, AppX, instalasi winget, alat pihak ketiga) dapat mengubah bagian sistem
+di luar cakupan export registry di atas. Beberapa tweak berbasis skrip juga
+menulis nilai langsung, misalnya `SvcHostSplitThresholdInKB` di
+`HKLM\SYSTEM\CurrentControlSet\Control` dan kunci EOL paket AppX Windows AI.
+Untuk tweak seperti itu, buat **System Restore point** lebih dulu bila Anda
+membutuhkan rollback menyeluruh; folder backup ProjectX bukan pengganti image
+sistem.
 
-### Jika izin Administrator tidak tersedia
+## Log
 
-ProjectX menampilkan pesan dan menawarkan prompt UAC. Jika UAC ditolak:
+```text
+<folder ProjectX>\logs\projectx_YYYYMMDD_HHMMSS.log
+%LOCALAPPDATA%\ProjectX\data\logs\projectx_YYYYMMDD_HHMMSS.log   # installer
+```
 
-1. Tutup jendela ProjectX.
-2. Buka PowerShell lewat **Run as administrator**.
-3. Jalankan lagi `python projectx.py`.
-
-Tanpa Administrator, tweak HKLM dan `reg import` akan gagal. ProjectX tidak melanjutkan perubahan registry bila hak akses tidak cukup.
+Log memuat rencana, perintah PowerShell, output, status, durasi, dan path
+backup. Output PowerShell dibatasi 200.000 karakter per aksi.
 
 ## Distribusi
 
-### Installer satu file (paling mudah untuk pengguna lain)
+### Build installer satu file
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File .\build_package.ps1
 ```
 
-Hasilnya:
+Hasil:
 
 ```text
-dist\ProjectX-Setup.ps1   # satu file, sudah berisi seluruh aplikasi + bahan .reg
-dist\ProjectX.zip         # paket terpisah untuk distribusi manual
+dist\ProjectX-Setup.ps1   # installer + ZIP tertanam sebagai base64
+dist\ProjectX.zip         # paket terpisah
 ```
 
-`ProjectX-Setup.ps1` menanam paket aplikasi sebagai base64, jadi penerima **tidak perlu mengunduh bahan apa pun** dan tidak perlu mengatur URL ZIP.
-
-Unggah **hanya** `ProjectX-Setup.ps1` ke hosting statis (raw GitHub, Gist, atau server sendiri), lalu bagikan satu baris:
+Unggah `ProjectX-Setup.ps1` ke release GitHub atau hosting statis, lalu bagikan:
 
 ```powershell
 irm https://<host>/ProjectX-Setup.ps1 | iex
 ```
 
-Installer akan:
+`ProjectX-Setup.ps1` tidak perlu mengunduh ZIP terpisah. Untuk mode ZIP +
+installer terpisah, isi `$PackageUrl` di `pasang_projectx.ps1` dengan URL ZIP
+publik; lihat komentar di bagian atas file.
 
-- mengekstrak aplikasi ke `%LOCALAPPDATA%\ProjectX\app`;
-- memakai Python 64-bit yang ada, atau mengunduh Python 3.13.1 portabel (±11 MB) dengan verifikasi SHA256;
-- menyimpan backup/log di `%LOCALAPPDATA%\ProjectX\data`;
-- langsung menjalankan ProjectX.
-
-Jalankan dari **PowerShell sebagai Administrator**.
-
-### Installer + ZIP terpisah
-
-Cara lama tetap didukung bila ingin meng-host ZIP sendiri:
-
-1. Unggah `dist\ProjectX.zip` ke hosting (release GitHub, server sendiri, atau arsip repo).
-2. Unggah juga `pasang_projectx.ps1`.
-3. Buka `pasang_projectx.ps1`, ganti `$PackageUrl` di bagian atas dengan URL ZIP publik.
-
-Contoh untuk GitHub:
+### Tes lokal alur installer
 
 ```powershell
-# Release asset:
-https://github.com/<user>/<repo>/releases/latest/download/ProjectX.zip
-
-# Atau arsip branch main:
-https://github.com/<user>/<repo>/archive/refs/heads/main.zip
+powershell -ExecutionPolicy Bypass -File .\dist\ProjectX-Setup.ps1 `
+  -InstallDir "$env:TEMP\ProjectXTest" -NoLaunch
+python "$env:TEMP\ProjectXTest\app\projectx.py" --check
 ```
 
-4. Bagikan:
+Hapus folder tes setelah selesai. Untuk mencoba alur `irm` di jaringan lokal:
 
 ```powershell
-irm https://raw.githubusercontent.com/<user>/<repo>/main/pasang_projectx.ps1 | iex
-```
-
-### Tes di jaringan lokal
-
-Untuk mencoba alur `irm ... | iex` tanpa hosting publik, jalankan server statis dari folder `dist`:
-
-```powershell
-cd <folder ProjectX>\dist
+cd dist
 python -m http.server 8000
+# dari komputer lain:
+irm http://<IP>:8000/ProjectX-Setup.ps1 | iex
 ```
 
-Lalu dari komputer lain di jaringan yang sama:
+`irm ... | iex` menjalankan kode dari internet. Host di repositori yang jelas
+dan periksa isi skrip sebelum menjalankannya.
 
-```powershell
-irm http://<IP-komputer-anda>:8000/ProjectX-Setup.ps1 | iex
-```
-
-### Paket ZIP manual
-
-ZIP sudah berisi source, `assets/registry`, `assets/ram`, dan pemasang. Penerima cukup mengekstrak lalu menjalankan:
-
-```powershell
-powershell -ExecutionPolicy Bypass -File .\pasang_projectx.ps1
-```
-
-Installer memakai Python yang ada atau mengunduh runtime portabel. Tidak ada bahan `.reg` yang perlu diunduh terpisah.
-
-> `irm ... | iex` menjalankan kode dari internet. Host di repositori yang jelas dan minta pengguna memeriksa isi skrip sebelum menjalankannya.
-
-## Alur pemakaian
-
-1. Banner dan animasi loading ASCII muncul ±2 detik lalu berhenti sendiri. Animasi mata crimson memakai palet hitam–merah, tekstur dither, dan scanline dari video referensi `TikTok - Make Your Day.mp4`.
-2. Katalog dibaca dari folder bahan dan dari daftar tweak bawaan.
-3. Menu checkbox muncul. Centang item dengan `SPASI`.
-4. `ENTER` membuka ringkasan. Jika item RAM dicentang, ProjectX lebih dulu menampilkan peringatan kapasitas dan meminta pilihan manual.
-5. Ringkasan menampilkan seluruh aksi, jumlah kunci backup, dan efek samping (restart Explorer / restart Windows).
-6. Ketik `YA` untuk mengeksekusi. Ketik selain `YA` untuk membatalkan tanpa perubahan.
-7. Backup registry dibuat. Jika backup gagal, eksekusi dihentikan sebelum satu pun perubahan.
-8. Aksi dijalankan berurutan; hasil dan log ditampilkan di akhir.
-
-## Kontrol menu
-
-| Tombol | Fungsi |
-|---|---|
-| `↑` / `↓` | Pindah item |
-| `SPASI` | Centang / hapus centang |
-| `ENTER` | Lanjut ke ringkasan |
-| `Q` | Keluar (dengan konfirmasi bila ada pilihan) |
-
-## Bagian menu
-
-### TWEAK WINDOWS (winutil + ProjectX)
-
-Lima belas entri dari `config/tweaks.json` upstream, ditambah satu tweak ProjectX. Total 16 item:
-
-| ID winutil | Item | Catatan |
-|---|---|---|
-| `WPFTweaksTelemetry` | Telemetri dan data diagnostik | Registry + `POWERSHELL_TELEMETRY_OPTOUT=1` |
-| `WPFTweaksActivity` | Riwayat aktivitas | Publikasi/upload aktivitas dimatikan |
-| `WPFTweaksConsumerFeatures` | Fitur konsumen dan saran konten | Saran aplikasi/tips dimatikan |
-| `WPFTweaksDeliveryOptimization` | Delivery Optimization | Download peer-to-peer dimatikan |
-| `WPFTweaksHiber` | Hibernasi | Registry + `powercfg /hibernate off` |
-| `ProjectXPowerThrottling` | Matikan Power Throttling | Tambahan ProjectX; perlu restart Windows |
-| `WPFToggleShowExt` | Tampilkan ekstensi file | Explorer di-restart otomatis |
-| `WPFToggleHiddenFiles` | Tampilkan file tersembunyi | Explorer di-restart otomatis |
-| `WPFToggleDarkMode` | Tema gelap Windows | Aplikasi + antarmuka |
-| `WPFTweaksStorage` | Storage Sense | Auto-cleanup dimatikan |
-| `WPFTweaksDisableBGapps` | Aplikasi latar belakang | Izin background dimatikan |
-| `WPFToggleLongPaths` | Aktifkan long paths | Perlu restart Windows |
-| `WPFToggleMouseAcceleration` | Matikan akselerasi mouse | Nilai string `0` |
-| `WPFToggleNumLock` | Num Lock saat startup | HKU `.DEFAULT` + HKCU |
-| `WPFTweaksEndTaskOnTaskbar` | End Task dari klik kanan taskbar | Explorer mungkin perlu restart |
-| `WPFToggleBingSearch` | Hasil web Bing di Start Menu | `BingSearchEnabled=0` |
-
-GUI PowerShell/WPF winutil tidak dibundel; yang diintegrasikan adalah fungsi tweak di atas. Entri lain dapat ditambahkan di `projectx/winutil.py` dengan pola yang sama.
-
-### INSTAL APLIKASI
-
-Instalasi melalui `winget install --exact --silent`:
-
-7-Zip, VLC, Notepad++, Brave, Discord, PowerToys, Git, Everything.
-
-Butuh internet dan paket App Installer. Jika `winget` tidak ada, langkah tersebut dilaporkan gagal dan langkah lain tetap berjalan.
-
-### UTILITAS SISTEM
-
-- **Bersihkan file sementara** — `%TEMP%` dan `C:\Windows\Temp` (file yang sedang dipakai dilewati).
-- **Bersihkan cache DNS** — `ipconfig /flushdns`.
-- **Pemeriksaan file sistem** — `DISM /RestoreHealth` lalu `sfc /scannow`, bisa 10–30 menit.
-
-### REGISTRY CUSTOM
-
-Semua `.reg` di folder bawaan:
+## Struktur file
 
 ```text
-<folder ProjectX>\assets\registry
+ProjectX/
+├─ projectx.py                  # titik masuk, --check, alur utama
+├─ projectx/
+│  ├─ config.py                 # path katalog, data, timeout, versi
+│  ├─ system.py                 # admin/UAC, RAM, terminal, eksekusi perintah
+│  ├─ registry.py               # baca .reg, backup per-kunci, tulis/hapus nilai
+│  ├─ labels.py                 # label & deskripsi Bahasa Indonesia
+│  ├─ winutil_ops.py            # operasi PowerShell: DNS, update, fitur, AppX, panel
+│  ├─ actions.py                # pembangun katalog dari aset JSON
+│  ├─ ui.py                     # menu dua tingkat, pencarian, ringkasan, hasil
+│  └─ runner.py                 # backup + eksekusi berurutan + log
+├─ assets/
+│  ├─ catalog/                  # tweaks/apps/features/appx/presets/dns + lisensi
+│  ├─ registry/                 # 6 file .reg custom
+│  └─ ram/                      # 8 file RAM
+├─ tools/import_winutil.py      # pembuat ulang aset katalog (dev)
+├─ dist/                        # hasil build
+├─ THIRD-PARTY-NOTICES.md
+├─ README.md
+└─ requirements.txt
 ```
 
-Jika dipasang lewat `pasang_projectx.ps1`, lokasinya:
+## Lisensi dan atribusi
 
-```text
-%LOCALAPPDATA%\ProjectX\app\assets\registry
-```
+Katalog dan sebagian skrip diturunkan dari
+[ChrisTitusTech/winutil](https://github.com/ChrisTitusTech/winutil), yang
+dilisensikan MIT, `Copyright (c) 2022 CT Tech Group LLC`.
 
-File dipindai ulang setiap program dijalankan. File yang tidak valid atau tidak memiliki kunci registry ditandai `[!]` dan tidak bisa dicentang. Isi folder saat ini:
+Notice lengkap disertakan di:
 
-- `CPU Priority.reg`
-- `Disable GameDVR 1.reg`
-- `Disable Printer Services.reg`
-- `Disable Unnecessary Services.reg`
-- `Disable Xbox Services.reg`
-- `Win32PrioritySeperation.reg`
+- `assets/catalog/LICENSE-winutil.txt` (ikut terpasang dan terpaket),
+- `THIRD-PARTY-NOTICES.md`.
 
-File `.reg` diimpor dengan `reg import` setelah backup kunci-kunci yang tercantum di dalamnya. Tidak perlu mengunduh folder dari komputer pembuat.
+Notice tersebut tidak boleh dihapus dari salinan yang didistribusikan. UI
+ProjectX sendiri tidak menampilkan nama atau branding winutil. Jika Anda
+memodifikasi ulang katalog, pertahankan notice yang sama.
 
-### RAM OPTIMIZATION
+## Batas cakupan dan peringatan
 
-Folder:
-
-```text
-<folder ProjectX>\assets\ram
-```
-
-Jika dipasang lewat `pasang_projectx.ps1`:
-
-```text
-%LOCALAPPDATA%\ProjectX\app\assets\ram
-```
-
-File kapasitas yang tersedia: **8, 16, 20, 24, 32, 48, 64 GB**, plus `Reset to Default.reg`.
-
-Alur:
-
-1. Centang **Terapkan tweak RAM sesuai kapasitas**.
-2. Peringatan kapasitas tampil; ProjectX **tidak** memilih file secara otomatis.
-3. ProjectX menampilkan RAM terdeteksi (mis. `15.8 GB → file 16 GB`).
-4. Pilih nomor kapasitas secara manual. Hanya file dengan angka kapasitas itu yang dipakai.
-5. Jika RAM terdeteksi tidak cocok dengan file mana pun, pilih manual; jangan menebak.
-6. `Reset to Default.reg` dapat dicentang terpisah. Jika dicentang bersama tweak kapasitas, reset dijalankan lebih dulu.
-
-File RAM mengubah `SvcHostSplitThresholdInKB` di `HKLM\SYSTEM\ControlSet001\Control`. Salah kapasitas dapat membuat alokasi svchost tidak sesuai untuk perangkat. Backup kunci dibuat sebelum impor, seperti tweak registry lainnya.
-
-## Backup dan restore
-
-Sebelum perubahan registry pertama:
-
-- ProjectX mengumpulkan semua kunci yang akan disentuh.
-- Setiap kunci yang sudah ada diekspor dengan `reg export`.
-- Hasil disimpan di:
-
-```text
-<folder ProjectX>\backups\YYYYMMDD_HHMMSS\
-```
-
-Jika dipasang lewat `pasang_projectx.ps1`:
-
-```text
-%LOCALAPPDATA%\ProjectX\data\backups\YYYYMMDD_HHMMSS\
-```
-
-- `manifest.json` mencatat kunci yang diekspor, kunci yang belum ada, dan kegagalan.
-- Bila satu kunci yang sudah ada gagal diekspor, seluruh eksekusi dibatalkan.
-- Folder `data` tidak dihapus saat ProjectX diperbarui.
-
-Restore satu kunci:
-
-```powershell
-# Instalasi lewat pemasang:
-$backup = "$env:LOCALAPPDATA\ProjectX\data\backups\20261207_210000"
-# Menjalankan langsung dari source:
-# $backup = "<folder ProjectX>\backups\20261207_210000"
-
-reg import "$backup\001_HKEY_LOCAL_MACHINE_....reg"
-```
-
-Restore semua file backup di folder tersebut (urutan tidak penting untuk kunci yang berbeda):
-
-```powershell
-$backup = "$env:LOCALAPPDATA\ProjectX\data\backups\20261207_210000"
-Get-ChildItem "$backup\*.reg" | ForEach-Object { reg import $_.FullName }
-```
-
-Untuk instalasi lewat pemasang, gunakan `$env:LOCALAPPDATA\ProjectX\data\backups\...` sebagai `$backup`.
-
-ProjectX memakai backup per-kunci, bukan System Restore Point. Ini menghindari kegagalan/hang `Checkpoint-Computer` dan memberi rollback yang lebih sempit serta jelas.
-
-## Log
-
-Setiap eksekusi menulis log ke:
-
-```text
-<folder ProjectX>\logs\projectx_YYYYMMDD_HHMMSS.log
-```
-
-Instalasi lewat pemasang:
-
-```text
-%LOCALAPPDATA%\ProjectX\data\logs\projectx_YYYYMMDD_HHMMSS.log
-```
-
-Log berisi rencana, perintah, output perintah, status, durasi, dan path backup.
-
-## Catatan teknis
-
-- File `.reg` dibaca sebagai UTF-16/UTF-8; header `Windows Registry Editor Version 5.00` dan `REGEDIT4` didukung.
-- `reg import` berjalan pada view registry 64-bit karena Python yang dipakai 64-bit.
-- Tweak yang membutuhkan Explorer restart akan memicu satu restart Explorer di akhir eksekusi.
-- Long paths dan Power Throttling memerlukan restart Windows; ProjectX tidak melakukan reboot otomatis.
-- Hibernasi dapat diaktifkan lagi dengan `powercfg /hibernate on`.
-- Power Throttling memakai `PowerThrottlingOff=1` di `HKLM\SYSTEM\CurrentControlSet\Control\Power\PowerThrottling`; nilai `0` mengaktifkannya kembali.
-- Perubahan registry hanya dilakukan setelah konfirmasi `YA`; item yang tidak dicentang tidak disentuh.
-- Aplikasi winget dapat menulis registry sendiri di luar cakupan backup ProjectX.
-- Path folder bahan diatur di `projectx/config.py`; default-nya `assets/registry` dan `assets/ram`. Bisa dioverride dengan environment variable `PROJECTX_REG_DIR` dan `PROJECTX_RAM_DIR`.
-- Backup dan log bisa dipindahkan dengan `PROJECTX_DATA_DIR`. Pemasang mengarahkannya ke `%LOCALAPPDATA%\ProjectX\data`.
+- **MicroWin / pembuat ISO** dari winutil belum diintegrasikan. Ini subsistem
+  terpisah yang mengunduh ISO Windows, me-mount image, menghapus komponen, dan
+  membuat ISO baru. Gunakan Media Creation Tool atau minta fase terpisah bila
+  benar-benar diperlukan.
+- ProjectX menerapkan pengaturan; belum ada mesin undo otomatis. Beberapa tweak
+  memang tidak punya undo di katalog (mis. penghapusan Edge/OneDrive atau
+  pengaturan yang hanya satu arah).
+- Tindakan berisiko tinggi ditandai `[RISIKO]` dan diulang di ringkasan:
+  BitLocker, Edge, OneDrive, Windows AI, IPv6, search indexing, aplikasi latar,
+  host Adobe, svchost splitting, menu F8, dan nonaktifkan update.
+- O&O ShutUp10++, Autologon, daftar host Adobe, dan paket AppX diambil dari
+  sumber pihak ketiga. Tinjau sendiri isi alat tersebut sebelum dipakai.
+- Reset jaringan dan reset update memerlukan restart agar berlaku penuh.
+- `HKCU` ditulis dari proses Administrator; pada UAC dengan akun berbeda,
+  pengaturan pengguna bisa tertuju ke profil akun yang menjalankan elevasi.
+- Instalasi aplikasi dan fitur dapat meminta restart; ProjectX tidak melakukan
+  reboot otomatis.
+- Beberapa entri katalog berasal dari Windows 11 dan bisa tidak tersedia di
+  Windows 10; kegagalan dicatat per aksi tanpa menghentikan sisanya.
+- Backup ProjectX bukan pengganti backup sistem penuh.
 
 ## Troubleshooting
 
@@ -418,16 +385,28 @@ Log berisi rencana, perintah, output perintah, status, durasi, dan path backup.
 | `python` tidak dikenal | Jalankan `pasang_projectx.ps1`; installer mengunduh Python portabel |
 | `python` membuka Microsoft Store | Matikan App Execution Alias `python.exe`, atau pakai installer |
 | `pasang_projectx.ps1` diblokir execution policy | `powershell -ExecutionPolicy Bypass -File .\pasang_projectx.ps1` |
-| Unduhan Python gagal | Cek internet/proxy; installer memverifikasi SHA256 dan mencoba lagi |
-| `irm` diblokir | Unduh ZIP secara manual lalu jalankan `pasang_projectx.ps1` |
-| UAC ditolak | Buka PowerShell dengan **Run as administrator** |
+| Unduhan Python gagal | Cek internet/proxy; installer memverifikasi SHA256 |
+| `irm` diblokir | Unduh ZIP/installer manual, lalu jalankan dari file |
+| UAC ditolak | Buka PowerShell **Run as administrator** |
 | Karakter kotak/ANSI rusak | Gunakan Windows Terminal; jalankan `chcp 65001` |
 | Backup gagal | Pastikan Administrator; cek antivirus/EDR yang mengunci `reg export` |
 | `reg import` access denied | Jalankan sebagai Administrator; periksa policy registry |
-| Winget gagal | `winget --version`; instal **App Installer** dari Microsoft Store |
+| Winget gagal | `winget --version`; pasang **App Installer** dari Microsoft Store |
 | SFC/DISM lama | Jangan tutup jendela; batas waktu internal 60 menit |
 | RAM tidak terdeteksi | Pilih kapasitas manual; cocokkan dengan RAM fisik perangkat |
+| AppX gagal dihapus | Beberapa paket dilindungi Windows; cek log dan versi Windows |
+| Fitur Windows gagal | Beberapa fitur butuh parent feature atau restart; gunakan dialog Windows Features |
+| Panel tidak terbuka | Panel tertentu hanya ada di edisi Windows tertentu |
 
-## Batas cakupan
+## Pengembangan katalog
 
-ProjectX menggabungkan tweak winutil terpilih, file `.reg` yang dibundel di `assets/registry`, file RAM Optimization di `assets/ram`, menu checkbox, backup, dan konfirmasi. Bahan tidak lagi bergantung pada folder `Downloads` komputer pembuat.
+Aset katalog dibuat ulang dari salinan konfigurasi winutil:
+
+```powershell
+python tools/import_winutil.py --source <folder-config-winutil>
+python projectx.py --check
+```
+
+Importer menormalkan path registry, nilai `<RemoveEntry>`, service, skrip,
+fitur, AppX, preset, dan DNS. Jangan mengedit aset hasil impor secara manual
+tanpa mencatat perubahan, karena importer berikutnya akan menimpanya.

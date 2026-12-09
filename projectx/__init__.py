@@ -1,4 +1,4 @@
-"""ProjectX - Windows Tweak Console."""
+"""ProjectX - Windows Control Center."""
 
 from .config import APP_NAME, APP_VERSION
 

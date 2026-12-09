@@ -79,9 +79,48 @@ def _run_winget(action: Action, logger: Logger):
     return result.ok, result.output
 
 
+def _service_script(action: Action) -> str:
+    lines = ["$ErrorActionPreference = 'Stop'"]
+    for service in action.services:
+        name = service.name.replace("'", "''")
+        startup = service.startup.replace("'", "''")
+        original = service.original.replace("'", "''")
+        lines.append(f"$svc = Get-Service -Name '{name}' -ErrorAction SilentlyContinue")
+        lines.append("if ($svc) {")
+        if original:
+            lines.append(f"  if ([string]$svc.StartType -eq '{original}') {{")
+            lines.append(f"    Set-Service -Name '{name}' -StartupType {startup} -ErrorAction Stop")
+            if startup.lower() == "disabled":
+                lines.append(
+                    f"    Stop-Service -Name '{name}' -Force -ErrorAction SilentlyContinue"
+                )
+            lines.append("  } else {")
+            lines.append(
+                f"    Write-Host \"Layanan {name} tidak diubah karena startup-nya bukan {original}.\""
+            )
+            lines.append("  }")
+        else:
+            lines.append(f"  Set-Service -Name '{name}' -StartupType {startup} -ErrorAction Stop")
+            if startup.lower() == "disabled":
+                lines.append(
+                    f"  Stop-Service -Name '{name}' -Force -ErrorAction SilentlyContinue"
+                )
+        lines.append("}")
+    return "\n".join(lines)
+
+
 def _run_winutil(action: Action, logger: Logger):
+    script_parts: list[str] = []
+    if action.services:
+        service_script = _service_script(action)
+        script_parts.append(service_script)
+        logger.write("layanan: " + ", ".join(
+            f"{svc.name}->{svc.startup}" for svc in action.services
+        ))
+
     for item in action.registry:
-        logger.write(f"registry: {item.full_key} :: {item.name} = {item.value!r} ({item.vtype})")
+        verb = "hapus" if item.remove else f"{item.value!r} ({item.vtype})"
+        logger.write(f"registry: {item.full_key} :: {item.name} = {verb}")
         try:
             registry.set_registry_value(item)
         except Exception as exc:
@@ -89,8 +128,12 @@ def _run_winutil(action: Action, logger: Logger):
             return False, f"{item.full_key}\\{item.name}: {exc}"
 
     if action.powershell:
-        logger.write("$ powershell " + action.powershell)
-        result = run_powershell(action.powershell, timeout=action.timeout)
+        script_parts.append(action.powershell)
+
+    if script_parts:
+        script = "\n\n".join(script_parts)
+        logger.write("$ powershell " + script)
+        result = run_powershell(script, timeout=action.timeout)
         _log_output(logger, "powershell", result)
         if not result.ok:
             return False, result.output or "Perintah PowerShell gagal."
@@ -109,13 +152,15 @@ def _run_action(action: Action, logger: Logger):
         return result.ok, result.output
     if action.kind == "winget":
         return _run_winget(action, logger)
-    if action.kind == "powershell":
+    if action.kind in ("powershell", "feature", "appx", "panel"):
         logger.write("$ powershell " + action.powershell)
         result = run_powershell(action.powershell, timeout=action.timeout)
-        _log_output(logger, "powershell", result)
+        _log_output(logger, action.kind, result)
         return result.ok, result.output
     if action.kind == "ram_selector":
         return False, "Aksi pemilih RAM tidak boleh dieksekusi langsung."
+    if action.kind == "preset":
+        return False, "Preset harus diperluas sebelum eksekusi."
     return False, f"Jenis aksi tidak dikenal: {action.kind}"
 
 
@@ -167,7 +212,6 @@ def execute_plan(plan: list[Action]) -> RunOutcome:
             logger.write("")
 
         explorer_needed = plan_needs_explorer_restart(plan)
-        explorer_success = False
 
         total = len(plan)
         for index, action in enumerate(plan, start=1):
@@ -184,10 +228,10 @@ def execute_plan(plan: list[Action]) -> RunOutcome:
             logger.write("")
             outcome.results.append((action, ok, detail))
             ui.step_result(ok, detail)
-            if ok and action.restart_explorer:
-                explorer_success = True
 
-        if explorer_needed and explorer_success:
+        # Jalankan restart Explorer bila ada aksi yang memintanya, termasuk
+        # saat aksi tersebut gagal setelah mematikan Explorer (mis. OneDrive).
+        if explorer_needed:
             ui.step_start(total, total, "Restart Explorer")
             result = run_powershell(
                 "Stop-Process -Name explorer -Force -ErrorAction SilentlyContinue; "

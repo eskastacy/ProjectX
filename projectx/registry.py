@@ -40,6 +40,7 @@ class RegistryValue:
     name: str
     value: object
     vtype: str = "DWord"
+    remove: bool = False
 
     @property
     def full_key(self) -> str:
@@ -255,6 +256,20 @@ def _coerce_value(value: object, vtype: str) -> tuple[object, int]:
 
 def set_registry_value(item: RegistryValue) -> None:
     hive, subkey = split_full_key(item.full_key)
+    if item.remove:
+        try:
+            with winreg.OpenKey(
+                HIVE_CONST[hive], subkey, 0, winreg.KEY_SET_VALUE
+            ) as handle:
+                try:
+                    winreg.DeleteValue(handle, item.name)
+                except FileNotFoundError:
+                    pass
+        except FileNotFoundError:
+            # Kunci atau nilai sudah tidak ada; tidak ada yang perlu dihapus.
+            pass
+        return
+
     data, data_type = _coerce_value(item.value, item.vtype)
     with winreg.CreateKeyEx(HIVE_CONST[hive], subkey, 0, winreg.KEY_SET_VALUE) as handle:
         winreg.SetValueEx(handle, item.name, 0, data_type, data)

@@ -7,11 +7,14 @@ import os
 from pathlib import Path
 
 APP_NAME = "ProjectX"
-APP_VERSION = "1.0.0"
-APP_SUBTITLE = "Windows Tweak Console"
+APP_VERSION = "2.0.0"
+APP_SUBTITLE = "Windows Control Center"
 
 # Root proyek: folder yang berisi projectx.py
 BASE_DIR = Path(__file__).resolve().parent.parent
+
+# Katalog utama (tweak, aplikasi, fitur, AppX, preset, DNS).
+CATALOG_DIR = BASE_DIR / "assets" / "catalog"
 
 # Bahan registry bawaan. Tidak perlu folder Downloads milik pembuat.
 # Bisa diarahkan ke folder lain lewat environment variable.
